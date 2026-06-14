@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1",
+    "userId": "3",
+    "type": "COMMENT",
+    "title": "New comment",
+    "message": "Emma commented on your post Getting Started with Spring Boot 3",
+    "referenceId": "1",
+    "isRead": false,
+    "createdAt": "2026-06-14T09:00:00"
+  },
+  {
+    "id": "2",
+    "userId": "3",
+    "type": "LIKE",
+    "title": "New like",
+    "message": "James liked your post React 19 Features Every Developer Should Know",
+    "referenceId": "3",
+    "isRead": false,
+    "createdAt": "2026-06-13T18:30:00"
+  },
+  {
+    "id": "3",
+    "userId": "4",
+    "type": "COMMENT",
+    "title": "New comment",
+    "message": "Mike replied to a comment on Tailwind CSS v4: What Changed",
+    "referenceId": "4",
+    "isRead": true,
+    "createdAt": "2026-06-13T14:00:00"
+  },
+  {
+    "id": "4",
+    "userId": "5",
+    "type": "LIKE",
+    "title": "New like",
+    "message": "Emma liked your post 10 Days in Da Nang: Complete Travel Guide",
+    "referenceId": "7",
+    "isRead": false,
+    "createdAt": "2026-06-12T20:15:00"
+  },
+  {
+    "id": "5",
+    "userId": "6",
+    "type": "SYSTEM",
+    "title": "Welcome!",
+    "message": "Welcome to BlogPlatform. Start exploring posts and bookmark your favorites.",
+    "referenceId": null,
+    "isRead": true,
+    "createdAt": "2025-08-01T10:05:00"
+  },
+  {
+    "id": "6",
+    "userId": "3",
+    "type": "ROLE_ASSIGNED",
+    "title": "Role updated",
+    "message": "Your AUTHOR role has been confirmed by admin.",
+    "referenceId": null,
+    "isRead": true,
+    "createdAt": "2025-03-10T14:30:00"
+  },
+  {
+    "id": "7",
+    "userId": "7",
+    "type": "COMMENT",
+    "title": "Reply to your comment",
+    "message": "Lisa replied to your comment on Design Systems for Small Teams",
+    "referenceId": "5",
+    "isRead": false,
+    "createdAt": "2026-06-11T11:45:00"
+  },
+  {
+    "id": "8",
+    "userId": "4",
+    "type": "LIKE",
+    "title": "New like",
+    "message": "James liked your post Accessible Forms: A Practical Guide",
+    "referenceId": "6",
+    "isRead": true,
+    "createdAt": "2026-06-10T16:20:00"
+  },
+  {
+    "id": "9",
+    "userId": "6",
+    "type": "LIKE",
+    "title": "New like",
+    "message": "David liked your comment on Hidden Gems of Hoi An",
+    "referenceId": "8",
+    "isRead": false,
+    "createdAt": "2026-06-09T08:00:00"
+  },
+  {
+    "id": "10",
+    "userId": "8",
+    "type": "SYSTEM",
+    "title": "Verify your email",
+    "message": "Please verify your email address to unlock all features.",
+    "referenceId": null,
+    "isRead": false,
+    "createdAt": "2026-06-01T11:05:00"
+  }
+]

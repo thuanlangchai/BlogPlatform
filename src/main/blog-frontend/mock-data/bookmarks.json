@@ -1,0 +1,14 @@
+[
+  { "id": "1", "userId": "6", "postId": "1", "createdAt": "2026-06-14T08:00:00" },
+  { "id": "2", "userId": "6", "postId": "3", "createdAt": "2026-06-13T10:00:00" },
+  { "id": "3", "userId": "6", "postId": "7", "createdAt": "2026-06-12T15:00:00" },
+  { "id": "4", "userId": "6", "postId": "10", "createdAt": "2026-06-11T09:00:00" },
+  { "id": "5", "userId": "6", "postId": "11", "createdAt": "2026-06-10T12:00:00" },
+  { "id": "6", "userId": "6", "postId": "20", "createdAt": "2026-06-09T18:00:00" },
+  { "id": "7", "userId": "7", "postId": "2", "createdAt": "2026-06-14T07:00:00" },
+  { "id": "8", "userId": "7", "postId": "4", "createdAt": "2026-06-13T16:00:00" },
+  { "id": "9", "userId": "7", "postId": "8", "createdAt": "2026-06-12T11:00:00" },
+  { "id": "10", "userId": "7", "postId": "14", "createdAt": "2026-06-11T14:00:00" },
+  { "id": "11", "userId": "7", "postId": "15", "createdAt": "2026-06-10T08:00:00" },
+  { "id": "12", "userId": "7", "postId": "16", "createdAt": "2026-06-08T20:00:00" }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1",
+    "name": "Technology",
+    "slug": "technology",
+    "description": "Latest tech news, gadgets, and industry trends.",
+    "postCount": 8,
+    "createdAt": "2025-01-01T00:00:00",
+    "updatedAt": "2026-06-01T00:00:00"
+  },
+  {
+    "id": "2",
+    "name": "Lifestyle",
+    "slug": "lifestyle",
+    "description": "Health, wellness, and everyday living tips.",
+    "postCount": 4,
+    "createdAt": "2025-01-01T00:00:00",
+    "updatedAt": "2026-06-01T00:00:00"
+  },
+  {
+    "id": "3",
+    "name": "Travel",
+    "slug": "travel",
+    "description": "Destinations, itineraries, and travel guides.",
+    "postCount": 3,
+    "createdAt": "2025-01-01T00:00:00",
+    "updatedAt": "2026-06-01T00:00:00"
+  },
+  {
+    "id": "4",
+    "name": "Programming",
+    "slug": "programming",
+    "description": "Tutorials and best practices for developers.",
+    "postCount": 6,
+    "createdAt": "2025-01-01T00:00:00",
+    "updatedAt": "2026-06-01T00:00:00"
+  },
+  {
+    "id": "5",
+    "name": "Design",
+    "slug": "design",
+    "description": "UI/UX, visual design, and creative workflows.",
+    "postCount": 3,
+    "createdAt": "2025-01-01T00:00:00",
+    "updatedAt": "2026-06-01T00:00:00"
+  },
+  {
+    "id": "6",
+    "name": "Business",
+    "slug": "business",
+    "description": "Entrepreneurship, startups, and career growth.",
+    "postCount": 2,
+    "createdAt": "2025-01-01T00:00:00",
+    "updatedAt": "2026-06-01T00:00:00"
+  }
+]

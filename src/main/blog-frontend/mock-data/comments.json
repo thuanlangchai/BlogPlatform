@@ -1,0 +1,536 @@
+[
+  {
+    "id": "1",
+    "postId": "1",
+    "userId": "6",
+    "parentId": null,
+    "content": "Great article! Very helpful for beginners.",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-13T09:00:00",
+    "updatedAt": "2026-06-13T09:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "2",
+    "postId": "1",
+    "userId": "3",
+    "parentId": "1",
+    "content": "Thanks Emma! Glad it helped.",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-06-13T10:00:00",
+    "updatedAt": "2026-06-13T10:00:00"
+  },
+  {
+    "id": "3",
+    "postId": "1",
+    "userId": "7",
+    "parentId": null,
+    "content": "Could you cover Spring Security in a follow-up?",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-12T14:30:00",
+    "updatedAt": "2026-06-12T14:30:00",
+    "deletedAt": null
+  },
+  {
+    "id": "4",
+    "postId": "2",
+    "userId": "6",
+    "parentId": null,
+    "content": "The JWT section was particularly helpful.",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-12T11:00:00",
+    "updatedAt": "2026-06-12T11:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "5",
+    "postId": "3",
+    "userId": "7",
+    "parentId": null,
+    "content": "React 19 hooks look amazing!",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-11T15:00:00",
+    "updatedAt": "2026-06-11T15:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "6",
+    "postId": "3",
+    "userId": "3",
+    "parentId": "5",
+    "content": "Agreed, the compiler optimizations are a game changer.",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-06-11T16:00:00",
+    "updatedAt": "2026-06-11T16:00:00"
+  },
+  {
+    "id": "7",
+    "postId": "4",
+    "userId": "4",
+    "parentId": null,
+    "content": "Tailwind v4 changes are significant.",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "Designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "createdAt": "2026-06-11T09:30:00",
+    "updatedAt": "2026-06-11T09:30:00",
+    "deletedAt": null
+  },
+  {
+    "id": "8",
+    "postId": "5",
+    "userId": "6",
+    "parentId": null,
+    "content": "More design content please!",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-10T18:00:00",
+    "updatedAt": "2026-06-10T18:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "9",
+    "postId": "6",
+    "userId": "7",
+    "parentId": null,
+    "content": "Implemented these accessibility tips today.",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-10T12:00:00",
+    "updatedAt": "2026-06-10T12:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "10",
+    "postId": "7",
+    "userId": "6",
+    "parentId": null,
+    "content": "I visited Da Nang last month — spot on!",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-09T19:00:00",
+    "updatedAt": "2026-06-09T19:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "11",
+    "postId": "7",
+    "userId": "5",
+    "parentId": "10",
+    "content": "So glad you enjoyed it! My Son sanctuary is a must.",
+    "author": {
+      "id": "5",
+      "username": "author_david",
+      "fullName": "David Park",
+      "bio": "Travel",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_david",
+      "postCount": 4
+    },
+    "createdAt": "2026-06-09T20:00:00",
+    "updatedAt": "2026-06-09T20:00:00"
+  },
+  {
+    "id": "12",
+    "postId": "7",
+    "userId": "7",
+    "parentId": null,
+    "content": "The food recommendations are excellent.",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-09T15:00:00",
+    "updatedAt": "2026-06-09T15:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "13",
+    "postId": "8",
+    "userId": "6",
+    "parentId": null,
+    "content": "Hoi An at night is magical.",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-08T10:00:00",
+    "updatedAt": "2026-06-08T10:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "14",
+    "postId": "9",
+    "userId": "3",
+    "parentId": null,
+    "content": "Great tips for remote workers!",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-06-07T08:00:00",
+    "updatedAt": "2026-06-07T08:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "15",
+    "postId": "10",
+    "userId": "7",
+    "parentId": null,
+    "content": "Docker Compose simplified my local setup.",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-06T14:00:00",
+    "updatedAt": "2026-06-06T14:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "16",
+    "postId": "11",
+    "userId": "6",
+    "parentId": null,
+    "content": "Flyway versioning strategy is well explained.",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-05T11:00:00",
+    "updatedAt": "2026-06-05T11:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "17",
+    "postId": "12",
+    "userId": "3",
+    "parentId": null,
+    "content": "Microservices are not always the answer — good point.",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-06-04T09:00:00",
+    "updatedAt": "2026-06-04T09:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "18",
+    "postId": "13",
+    "userId": "4",
+    "parentId": null,
+    "content": "Budget setup ideas are practical.",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "Designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "createdAt": "2026-06-03T16:00:00",
+    "updatedAt": "2026-06-03T16:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "19",
+    "postId": "14",
+    "userId": "7",
+    "parentId": null,
+    "content": "Vitest is so much faster than Jest.",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-02T13:00:00",
+    "updatedAt": "2026-06-02T13:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "20",
+    "postId": "15",
+    "userId": "6",
+    "parentId": null,
+    "content": "Sa Pa trekking tips saved our trip!",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-06-01T10:00:00",
+    "updatedAt": "2026-06-01T10:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "21",
+    "postId": "16",
+    "userId": "3",
+    "parentId": null,
+    "content": "Funding basics every founder should read.",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-05-30T08:00:00",
+    "updatedAt": "2026-05-30T08:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "22",
+    "postId": "20",
+    "userId": "7",
+    "parentId": null,
+    "content": "Architecture overview is exactly what I needed.",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-05-28T12:00:00",
+    "updatedAt": "2026-05-28T12:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "23",
+    "postId": "3",
+    "userId": "4",
+    "parentId": null,
+    "content": "Would love a companion post on React Server Components.",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "Designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "createdAt": "2026-05-27T15:00:00",
+    "updatedAt": "2026-05-27T15:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "24",
+    "postId": "2",
+    "userId": "3",
+    "parentId": null,
+    "content": "Refresh token rotation is critical for security.",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-05-26T09:00:00",
+    "updatedAt": "2026-05-26T09:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "25",
+    "postId": "7",
+    "userId": "5",
+    "parentId": null,
+    "content": "Thanks everyone for the kind words on this guide!",
+    "author": {
+      "id": "5",
+      "username": "author_david",
+      "fullName": "David Park",
+      "bio": "Travel",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_david",
+      "postCount": 4
+    },
+    "createdAt": "2026-05-25T17:00:00",
+    "updatedAt": "2026-05-25T17:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "26",
+    "postId": "7",
+    "userId": "6",
+    "parentId": "25",
+    "content": "Planning to follow this itinerary next month!",
+    "author": {
+      "id": "6",
+      "username": "user_emma",
+      "fullName": "Emma Wilson",
+      "bio": "Reader",
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_emma",
+      "postCount": 0
+    },
+    "createdAt": "2026-05-25T18:00:00",
+    "updatedAt": "2026-05-25T18:00:00"
+  },
+  {
+    "id": "27",
+    "postId": "7",
+    "userId": "7",
+    "parentId": "25",
+    "content": "Any hotel recommendations near the beach?",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-05-25T19:00:00",
+    "updatedAt": "2026-05-25T19:00:00"
+  },
+  {
+    "id": "28",
+    "postId": "10",
+    "userId": "3",
+    "parentId": null,
+    "content": "Pro tip: use healthcheck in docker-compose.",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Dev",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "createdAt": "2026-05-24T11:00:00",
+    "updatedAt": "2026-05-24T11:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "29",
+    "postId": "5",
+    "userId": "7",
+    "parentId": null,
+    "content": "Design tokens section needs more detail.",
+    "author": {
+      "id": "7",
+      "username": "user_james",
+      "fullName": "James Miller",
+      "bio": null,
+      "avatarUrl": "https://i.pravatar.cc/150?u=user_james",
+      "postCount": 0
+    },
+    "createdAt": "2026-05-23T13:00:00",
+    "updatedAt": "2026-05-23T13:00:00",
+    "deletedAt": null
+  },
+  {
+    "id": "30",
+    "postId": "5",
+    "userId": "4",
+    "parentId": "29",
+    "content": "Good feedback — working on a tokens deep-dive next!",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "Designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "createdAt": "2026-05-23T14:00:00",
+    "updatedAt": "2026-05-23T14:00:00"
+  }
+]

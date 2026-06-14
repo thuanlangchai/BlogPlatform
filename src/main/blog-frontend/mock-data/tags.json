@@ -1,0 +1,17 @@
+[
+  { "id": "1", "name": "JavaScript", "slug": "javascript", "postCount": 5, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "2", "name": "React", "slug": "react", "postCount": 6, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "3", "name": "Spring Boot", "slug": "spring-boot", "postCount": 4, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "4", "name": "Tailwind CSS", "slug": "tailwind-css", "postCount": 3, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "5", "name": "Docker", "slug": "docker", "postCount": 2, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "6", "name": "MySQL", "slug": "mysql", "postCount": 3, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "7", "name": "JWT", "slug": "jwt", "postCount": 2, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "8", "name": "UI/UX", "slug": "ui-ux", "postCount": 4, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "9", "name": "Vietnam", "slug": "vietnam", "postCount": 3, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "10", "name": "Productivity", "slug": "productivity", "postCount": 2, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "11", "name": "API Design", "slug": "api-design", "postCount": 3, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "12", "name": "Testing", "slug": "testing", "postCount": 2, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "13", "name": "DevOps", "slug": "devops", "postCount": 2, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "14", "name": "Startup", "slug": "startup", "postCount": 2, "createdAt": "2025-01-01T00:00:00" },
+  { "id": "15", "name": "Remote Work", "slug": "remote-work", "postCount": 2, "createdAt": "2025-01-01T00:00:00" }
+]

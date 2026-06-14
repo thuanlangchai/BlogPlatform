@@ -1,0 +1,1020 @@
+[
+  {
+    "id": "1",
+    "title": "Getting Started with Spring Boot 3",
+    "slug": "getting-started-spring-boot-3",
+    "content": "Getting Started with Spring Boot 3. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Getting Started with Spring Boot 3. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, w...",
+    "thumbnailUrl": "https://picsum.photos/seed/getting-started-spring-boot-3/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "4",
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming",
+      "postCount": 6
+    },
+    "tags": [
+      {
+        "id": "3",
+        "name": "Spring Boot",
+        "slug": "spring-boot",
+        "postCount": 3
+      },
+      {
+        "id": "6",
+        "name": "MySQL",
+        "slug": "mysql",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 2840,
+    "likeCount": 156,
+    "commentCount": 12,
+    "publishedAt": "2026-05-25T00:00:00.000Z",
+    "createdAt": "2026-05-25T00:00:00.000Z",
+    "updatedAt": "2026-05-25T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "4",
+    "tagIds": [
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Building REST APIs with JWT Authentication",
+    "slug": "rest-apis-jwt-authentication",
+    "content": "Building REST APIs with JWT Authentication. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Building REST APIs with JWT Authentication. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this ...",
+    "thumbnailUrl": "https://picsum.photos/seed/rest-apis-jwt-authentication/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "4",
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming",
+      "postCount": 6
+    },
+    "tags": [
+      {
+        "id": "3",
+        "name": "Spring Boot",
+        "slug": "spring-boot",
+        "postCount": 3
+      },
+      {
+        "id": "7",
+        "name": "JWT",
+        "slug": "jwt",
+        "postCount": 3
+      },
+      {
+        "id": "11",
+        "name": "API Design",
+        "slug": "api-design",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 1920,
+    "likeCount": 98,
+    "commentCount": 8,
+    "publishedAt": "2026-05-26T00:00:00.000Z",
+    "createdAt": "2026-05-26T00:00:00.000Z",
+    "updatedAt": "2026-05-26T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "4",
+    "tagIds": [
+      "3",
+      "7",
+      "11"
+    ]
+  },
+  {
+    "id": "3",
+    "title": "React 19 Features Every Developer Should Know",
+    "slug": "react-19-features",
+    "content": "React 19 Features Every Developer Should Know. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "React 19 Features Every Developer Should Know. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn th...",
+    "thumbnailUrl": "https://picsum.photos/seed/react-19-features/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "1",
+      "name": "Technology",
+      "slug": "technology",
+      "description": "Tech news",
+      "postCount": 8
+    },
+    "tags": [
+      {
+        "id": "1",
+        "name": "JavaScript",
+        "slug": "javascript",
+        "postCount": 3
+      },
+      {
+        "id": "2",
+        "name": "React",
+        "slug": "react",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 3450,
+    "likeCount": 210,
+    "commentCount": 15,
+    "publishedAt": "2026-05-27T00:00:00.000Z",
+    "createdAt": "2026-05-27T00:00:00.000Z",
+    "updatedAt": "2026-05-27T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "1",
+    "tagIds": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Tailwind CSS v4: What Changed",
+    "slug": "tailwind-css-v4-changes",
+    "content": "Tailwind CSS v4: What Changed. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Tailwind CSS v4: What Changed. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we exp...",
+    "thumbnailUrl": "https://picsum.photos/seed/tailwind-css-v4-changes/800/400",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "UX designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "category": {
+      "id": "5",
+      "name": "Design",
+      "slug": "design",
+      "description": "Design",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "4",
+        "name": "Tailwind CSS",
+        "slug": "tailwind-css",
+        "postCount": 3
+      },
+      {
+        "id": "8",
+        "name": "UI/UX",
+        "slug": "ui-ux",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 1670,
+    "likeCount": 87,
+    "commentCount": 6,
+    "publishedAt": "2026-05-28T00:00:00.000Z",
+    "createdAt": "2026-05-28T00:00:00.000Z",
+    "updatedAt": "2026-05-28T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "4",
+    "categoryId": "5",
+    "tagIds": [
+      "4",
+      "8"
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Design Systems for Small Teams",
+    "slug": "design-systems-small-teams",
+    "content": "Design Systems for Small Teams. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Design Systems for Small Teams. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we ex...",
+    "thumbnailUrl": "https://picsum.photos/seed/design-systems-small-teams/800/400",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "UX designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "category": {
+      "id": "5",
+      "name": "Design",
+      "slug": "design",
+      "description": "Design",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "8",
+        "name": "UI/UX",
+        "slug": "ui-ux",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 980,
+    "likeCount": 45,
+    "commentCount": 4,
+    "publishedAt": "2026-05-29T00:00:00.000Z",
+    "createdAt": "2026-05-29T00:00:00.000Z",
+    "updatedAt": "2026-05-29T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "4",
+    "categoryId": "5",
+    "tagIds": [
+      "8"
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Accessible Forms: A Practical Guide",
+    "slug": "accessible-forms-guide",
+    "content": "Accessible Forms: A Practical Guide. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Accessible Forms: A Practical Guide. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, ...",
+    "thumbnailUrl": "https://picsum.photos/seed/accessible-forms-guide/800/400",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "UX designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "category": {
+      "id": "5",
+      "name": "Design",
+      "slug": "design",
+      "description": "Design",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "8",
+        "name": "UI/UX",
+        "slug": "ui-ux",
+        "postCount": 3
+      },
+      {
+        "id": "2",
+        "name": "React",
+        "slug": "react",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 1120,
+    "likeCount": 62,
+    "commentCount": 5,
+    "publishedAt": "2026-05-30T00:00:00.000Z",
+    "createdAt": "2026-05-30T00:00:00.000Z",
+    "updatedAt": "2026-05-30T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "4",
+    "categoryId": "5",
+    "tagIds": [
+      "8",
+      "2"
+    ]
+  },
+  {
+    "id": "7",
+    "title": "10 Days in Da Nang: Complete Travel Guide",
+    "slug": "10-days-da-nang-travel-guide",
+    "content": "10 Days in Da Nang: Complete Travel Guide. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "10 Days in Da Nang: Complete Travel Guide. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this g...",
+    "thumbnailUrl": "https://picsum.photos/seed/10-days-da-nang-travel-guide/800/400",
+    "author": {
+      "id": "5",
+      "username": "author_david",
+      "fullName": "David Park",
+      "bio": "Travel blogger",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_david",
+      "postCount": 4
+    },
+    "category": {
+      "id": "3",
+      "name": "Travel",
+      "slug": "travel",
+      "description": "Travel",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "9",
+        "name": "Vietnam",
+        "slug": "vietnam",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 4200,
+    "likeCount": 320,
+    "commentCount": 22,
+    "publishedAt": "2026-05-31T00:00:00.000Z",
+    "createdAt": "2026-05-31T00:00:00.000Z",
+    "updatedAt": "2026-05-31T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "5",
+    "categoryId": "3",
+    "tagIds": [
+      "9"
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Hidden Gems of Hoi An",
+    "slug": "hidden-gems-hoi-an",
+    "content": "Hidden Gems of Hoi An. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Hidden Gems of Hoi An. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the...",
+    "thumbnailUrl": "https://picsum.photos/seed/hidden-gems-hoi-an/800/400",
+    "author": {
+      "id": "5",
+      "username": "author_david",
+      "fullName": "David Park",
+      "bio": "Travel blogger",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_david",
+      "postCount": 4
+    },
+    "category": {
+      "id": "3",
+      "name": "Travel",
+      "slug": "travel",
+      "description": "Travel",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "9",
+        "name": "Vietnam",
+        "slug": "vietnam",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 2100,
+    "likeCount": 145,
+    "commentCount": 11,
+    "publishedAt": "2026-06-01T00:00:00.000Z",
+    "createdAt": "2026-06-01T00:00:00.000Z",
+    "updatedAt": "2026-06-01T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "5",
+    "categoryId": "3",
+    "tagIds": [
+      "9"
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Morning Routines of Productive Developers",
+    "slug": "morning-routines-productive-developers",
+    "content": "Morning Routines of Productive Developers. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Morning Routines of Productive Developers. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this g...",
+    "thumbnailUrl": "https://picsum.photos/seed/morning-routines-productive-developers/800/400",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "UX designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "category": {
+      "id": "2",
+      "name": "Lifestyle",
+      "slug": "lifestyle",
+      "description": "Lifestyle",
+      "postCount": 4
+    },
+    "tags": [
+      {
+        "id": "10",
+        "name": "Productivity",
+        "slug": "productivity",
+        "postCount": 3
+      },
+      {
+        "id": "15",
+        "name": "Remote Work",
+        "slug": "remote-work",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 890,
+    "likeCount": 38,
+    "commentCount": 3,
+    "publishedAt": "2026-06-02T00:00:00.000Z",
+    "createdAt": "2026-06-02T00:00:00.000Z",
+    "updatedAt": "2026-06-02T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "4",
+    "categoryId": "2",
+    "tagIds": [
+      "10",
+      "15"
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Docker Compose for Local Development",
+    "slug": "docker-compose-local-development",
+    "content": "Docker Compose for Local Development. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Docker Compose for Local Development. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide,...",
+    "thumbnailUrl": "https://picsum.photos/seed/docker-compose-local-development/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "4",
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming",
+      "postCount": 6
+    },
+    "tags": [
+      {
+        "id": "5",
+        "name": "Docker",
+        "slug": "docker",
+        "postCount": 3
+      },
+      {
+        "id": "13",
+        "name": "DevOps",
+        "slug": "devops",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 1560,
+    "likeCount": 72,
+    "commentCount": 7,
+    "publishedAt": "2026-06-03T00:00:00.000Z",
+    "createdAt": "2026-06-03T00:00:00.000Z",
+    "updatedAt": "2026-06-03T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "4",
+    "tagIds": [
+      "5",
+      "13"
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Flyway Migrations Best Practices",
+    "slug": "flyway-migrations-best-practices",
+    "content": "Flyway Migrations Best Practices. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Flyway Migrations Best Practices. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we ...",
+    "thumbnailUrl": "https://picsum.photos/seed/flyway-migrations-best-practices/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "4",
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming",
+      "postCount": 6
+    },
+    "tags": [
+      {
+        "id": "3",
+        "name": "Spring Boot",
+        "slug": "spring-boot",
+        "postCount": 3
+      },
+      {
+        "id": "6",
+        "name": "MySQL",
+        "slug": "mysql",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 1340,
+    "likeCount": 65,
+    "commentCount": 6,
+    "publishedAt": "2026-06-04T00:00:00.000Z",
+    "createdAt": "2026-06-04T00:00:00.000Z",
+    "updatedAt": "2026-06-04T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "4",
+    "tagIds": [
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "12",
+    "title": "From Monolith to Microservices: Lessons Learned",
+    "slug": "monolith-to-microservices",
+    "content": "From Monolith to Microservices: Lessons Learned. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "From Monolith to Microservices: Lessons Learned. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn ...",
+    "thumbnailUrl": "https://picsum.photos/seed/monolith-to-microservices/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "6",
+      "name": "Business",
+      "slug": "business",
+      "description": "Business",
+      "postCount": 2
+    },
+    "tags": [
+      {
+        "id": "14",
+        "name": "Startup",
+        "slug": "startup",
+        "postCount": 3
+      },
+      {
+        "id": "11",
+        "name": "API Design",
+        "slug": "api-design",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 780,
+    "likeCount": 41,
+    "commentCount": 4,
+    "publishedAt": "2026-06-05T00:00:00.000Z",
+    "createdAt": "2026-06-05T00:00:00.000Z",
+    "updatedAt": "2026-06-05T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "6",
+    "tagIds": [
+      "14",
+      "11"
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Remote Work Setup on a Budget",
+    "slug": "remote-work-setup-budget",
+    "content": "Remote Work Setup on a Budget. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Remote Work Setup on a Budget. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we exp...",
+    "thumbnailUrl": "https://picsum.photos/seed/remote-work-setup-budget/800/400",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "UX designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "category": {
+      "id": "2",
+      "name": "Lifestyle",
+      "slug": "lifestyle",
+      "description": "Lifestyle",
+      "postCount": 4
+    },
+    "tags": [
+      {
+        "id": "15",
+        "name": "Remote Work",
+        "slug": "remote-work",
+        "postCount": 3
+      },
+      {
+        "id": "10",
+        "name": "Productivity",
+        "slug": "productivity",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 650,
+    "likeCount": 29,
+    "commentCount": 2,
+    "publishedAt": "2026-06-06T00:00:00.000Z",
+    "createdAt": "2026-06-06T00:00:00.000Z",
+    "updatedAt": "2026-06-06T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "4",
+    "categoryId": "2",
+    "tagIds": [
+      "15",
+      "10"
+    ]
+  },
+  {
+    "id": "14",
+    "title": "Testing React Components with Vitest",
+    "slug": "testing-react-vitest",
+    "content": "Testing React Components with Vitest. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Testing React Components with Vitest. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide,...",
+    "thumbnailUrl": "https://picsum.photos/seed/testing-react-vitest/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "4",
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming",
+      "postCount": 6
+    },
+    "tags": [
+      {
+        "id": "2",
+        "name": "React",
+        "slug": "react",
+        "postCount": 3
+      },
+      {
+        "id": "12",
+        "name": "Testing",
+        "slug": "testing",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 920,
+    "likeCount": 48,
+    "commentCount": 3,
+    "publishedAt": "2026-06-07T00:00:00.000Z",
+    "createdAt": "2026-06-07T00:00:00.000Z",
+    "updatedAt": "2026-06-07T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "4",
+    "tagIds": [
+      "2",
+      "12"
+    ]
+  },
+  {
+    "id": "15",
+    "title": "Sa Pa Trekking: Everything You Need",
+    "slug": "sa-pa-trekking-guide",
+    "content": "Sa Pa Trekking: Everything You Need. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Sa Pa Trekking: Everything You Need. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, ...",
+    "thumbnailUrl": "https://picsum.photos/seed/sa-pa-trekking-guide/800/400",
+    "author": {
+      "id": "5",
+      "username": "author_david",
+      "fullName": "David Park",
+      "bio": "Travel blogger",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_david",
+      "postCount": 4
+    },
+    "category": {
+      "id": "3",
+      "name": "Travel",
+      "slug": "travel",
+      "description": "Travel",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "9",
+        "name": "Vietnam",
+        "slug": "vietnam",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 1780,
+    "likeCount": 112,
+    "commentCount": 9,
+    "publishedAt": "2026-06-08T00:00:00.000Z",
+    "createdAt": "2026-06-08T00:00:00.000Z",
+    "updatedAt": "2026-06-08T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "5",
+    "categoryId": "3",
+    "tagIds": [
+      "9"
+    ]
+  },
+  {
+    "id": "16",
+    "title": "Startup Funding Basics for Tech Founders",
+    "slug": "startup-funding-basics",
+    "content": "Startup Funding Basics for Tech Founders. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Startup Funding Basics for Tech Founders. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this gu...",
+    "thumbnailUrl": "https://picsum.photos/seed/startup-funding-basics/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "6",
+      "name": "Business",
+      "slug": "business",
+      "description": "Business",
+      "postCount": 2
+    },
+    "tags": [
+      {
+        "id": "14",
+        "name": "Startup",
+        "slug": "startup",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 540,
+    "likeCount": 22,
+    "commentCount": 2,
+    "publishedAt": "2026-06-09T00:00:00.000Z",
+    "createdAt": "2026-06-09T00:00:00.000Z",
+    "updatedAt": "2026-06-09T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "6",
+    "tagIds": [
+      "14"
+    ]
+  },
+  {
+    "id": "17",
+    "title": "Advanced JPA Relationships Explained",
+    "slug": "advanced-jpa-relationships",
+    "content": "Advanced JPA Relationships Explained. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Advanced JPA Relationships Explained. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide,...",
+    "thumbnailUrl": "https://picsum.photos/seed/advanced-jpa-relationships/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "4",
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming",
+      "postCount": 6
+    },
+    "tags": [
+      {
+        "id": "3",
+        "name": "Spring Boot",
+        "slug": "spring-boot",
+        "postCount": 3
+      }
+    ],
+    "status": "DRAFT",
+    "viewCount": 0,
+    "likeCount": 0,
+    "commentCount": 0,
+    "publishedAt": null,
+    "createdAt": "2026-06-10T00:00:00.000Z",
+    "updatedAt": "2026-06-10T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "4",
+    "tagIds": [
+      "3"
+    ]
+  },
+  {
+    "id": "18",
+    "title": "Color Theory for Web Designers",
+    "slug": "color-theory-web-designers",
+    "content": "Color Theory for Web Designers. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Color Theory for Web Designers. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we ex...",
+    "thumbnailUrl": "https://picsum.photos/seed/color-theory-web-designers/800/400",
+    "author": {
+      "id": "4",
+      "username": "author_lisa",
+      "fullName": "Lisa Tran",
+      "bio": "UX designer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_lisa",
+      "postCount": 5
+    },
+    "category": {
+      "id": "5",
+      "name": "Design",
+      "slug": "design",
+      "description": "Design",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "8",
+        "name": "UI/UX",
+        "slug": "ui-ux",
+        "postCount": 3
+      }
+    ],
+    "status": "DRAFT",
+    "viewCount": 0,
+    "likeCount": 0,
+    "commentCount": 0,
+    "publishedAt": null,
+    "createdAt": "2026-06-11T00:00:00.000Z",
+    "updatedAt": "2026-06-11T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "4",
+    "categoryId": "5",
+    "tagIds": [
+      "8"
+    ]
+  },
+  {
+    "id": "19",
+    "title": "Ha Long Bay Cruise Comparison 2026",
+    "slug": "ha-long-bay-cruise-2026",
+    "content": "Ha Long Bay Cruise Comparison 2026. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Ha Long Bay Cruise Comparison 2026. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, w...",
+    "thumbnailUrl": "https://picsum.photos/seed/ha-long-bay-cruise-2026/800/400",
+    "author": {
+      "id": "5",
+      "username": "author_david",
+      "fullName": "David Park",
+      "bio": "Travel blogger",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_david",
+      "postCount": 4
+    },
+    "category": {
+      "id": "3",
+      "name": "Travel",
+      "slug": "travel",
+      "description": "Travel",
+      "postCount": 3
+    },
+    "tags": [
+      {
+        "id": "9",
+        "name": "Vietnam",
+        "slug": "vietnam",
+        "postCount": 3
+      }
+    ],
+    "status": "DRAFT",
+    "viewCount": 0,
+    "likeCount": 0,
+    "commentCount": 0,
+    "publishedAt": null,
+    "createdAt": "2026-06-12T00:00:00.000Z",
+    "updatedAt": "2026-06-12T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "5",
+    "categoryId": "3",
+    "tagIds": [
+      "9"
+    ]
+  },
+  {
+    "id": "20",
+    "title": "Building a Blog Platform: Architecture Overview",
+    "slug": "blog-platform-architecture-overview",
+    "content": "Building a Blog Platform: Architecture Overview. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn this guide, we explore the fundamentals and advanced techniques that every developer should understand. We walk through real-world scenarios, common pitfalls, and proven solutions used in production environments.\\n\\nWhether you are just starting out or looking to deepen your expertise, this post provides actionable insights you can apply immediately to your projects.",
+    "excerpt": "Building a Blog Platform: Architecture Overview. This is a comprehensive article covering key concepts, practical examples, and best practices.\\n\\nIn ...",
+    "thumbnailUrl": "https://picsum.photos/seed/blog-platform-architecture-overview/800/400",
+    "author": {
+      "id": "3",
+      "username": "author_mike",
+      "fullName": "Mike Nguyen",
+      "bio": "Full-stack developer",
+      "avatarUrl": "https://i.pravatar.cc/150?u=author_mike",
+      "postCount": 7
+    },
+    "category": {
+      "id": "1",
+      "name": "Technology",
+      "slug": "technology",
+      "description": "Tech news",
+      "postCount": 8
+    },
+    "tags": [
+      {
+        "id": "2",
+        "name": "React",
+        "slug": "react",
+        "postCount": 3
+      },
+      {
+        "id": "3",
+        "name": "Spring Boot",
+        "slug": "spring-boot",
+        "postCount": 3
+      },
+      {
+        "id": "11",
+        "name": "API Design",
+        "slug": "api-design",
+        "postCount": 3
+      }
+    ],
+    "status": "PUBLISHED",
+    "viewCount": 890,
+    "likeCount": 55,
+    "commentCount": 5,
+    "publishedAt": "2026-06-13T00:00:00.000Z",
+    "createdAt": "2026-06-13T00:00:00.000Z",
+    "updatedAt": "2026-06-13T00:00:00.000Z",
+    "deletedAt": null,
+    "likedByMe": false,
+    "bookmarkedByMe": false,
+    "authorId": "3",
+    "categoryId": "1",
+    "tagIds": [
+      "2",
+      "3",
+      "11"
+    ]
+  }
+]
