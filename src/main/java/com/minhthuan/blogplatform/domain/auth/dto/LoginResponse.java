@@ -1,5 +1,6 @@
 package com.minhthuan.blogplatform.domain.auth.dto;
 
+import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
 import com.minhthuan.blogplatform.domain.user.entity.User;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,5 +16,5 @@ public class LoginResponse {
     private String refreshToken;
     private Long expiresIn;
     private String tokenType;
-    private User user;
+    private UserResponse userResponse;
 }

@@ -1,9 +1,13 @@
 package com.minhthuan.blogplatform.exception;
 
 import com.minhthuan.blogplatform.response.ApiResponse;
+import org.apache.tomcat.websocket.AuthenticationException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -55,15 +59,20 @@ public class GlobalExceptionHandler {
                     .body(apiResponse);
         }
 
-    @ExceptionHandler(Exception.class)
-    ResponseEntity<ApiResponse<?>> handleException(Exception e){
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ApiResponse<?>> handleBadCredentialsException(
+            BadCredentialsException e) {
+
         ApiResponse<?> apiResponse = ApiResponse.builder()
-                .code(500)
-                .message(e.getMessage())
+                .code(401)
+                .message("Invalid email or password")
                 .build();
-        return ResponseEntity.status(500)
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(apiResponse);
-     }
+    }
+
 
      @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<ApiResponse<?>> handleMethodArgumentNotValidException(MethodArgumentNotValidException e){
@@ -77,4 +86,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(400)
                 .body(apiResponse);
      }
+
+
+    @ExceptionHandler(Exception.class)
+    ResponseEntity<ApiResponse<?>> handleException(Exception e){
+        ApiResponse<?> apiResponse = ApiResponse.builder()
+                .code(500)
+                .message(e.getMessage())
+                .build();
+        return ResponseEntity.status(500)
+                .body(apiResponse);
+    }
 }

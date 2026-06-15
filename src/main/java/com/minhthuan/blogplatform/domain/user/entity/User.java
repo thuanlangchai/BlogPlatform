@@ -1,11 +1,14 @@
 package com.minhthuan.blogplatform.domain.user.entity;
 
+import com.minhthuan.blogplatform.domain.token.entity.Token;
 import com.minhthuan.blogplatform.domain.user_role.entity.UserRole;
+import io.swagger.v3.oas.annotations.info.Contact;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.SoftDelete;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -41,5 +44,8 @@ public class User {
 
     @OneToMany(mappedBy = "user")
     private Set<UserRole> user_roles;
+
+    @OneToMany(mappedBy = "user")
+    private List<Token> tokens;
 
 }

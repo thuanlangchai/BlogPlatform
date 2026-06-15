@@ -1,9 +1,7 @@
 package com.minhthuan.blogplatform.domain.token.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.minhthuan.blogplatform.domain.user.entity.User;
+import jakarta.persistence.*;
 import lombok.*;
 
 @AllArgsConstructor
@@ -19,4 +17,8 @@ public class Token {
     private String token;
     private boolean revoked;
     private boolean expired;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 }
