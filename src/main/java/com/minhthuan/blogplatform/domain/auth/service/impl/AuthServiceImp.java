@@ -7,15 +7,15 @@ import com.minhthuan.blogplatform.domain.auth.dto.RegisterResponse;
 import com.minhthuan.blogplatform.domain.auth.mapper.AuthMapper;
 import com.minhthuan.blogplatform.domain.auth.service.AuthService;
 import com.minhthuan.blogplatform.domain.role.repository.RoleRepository;
+import com.minhthuan.blogplatform.domain.role.service.imp.RoleServiceImp;
 import com.minhthuan.blogplatform.domain.token.entity.Token;
 import com.minhthuan.blogplatform.domain.token.serivce.TokenService;
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
 import com.minhthuan.blogplatform.domain.user.entity.User;
 import com.minhthuan.blogplatform.domain.user.mapper.UserMapper;
-import com.minhthuan.blogplatform.domain.user.repository.UserRepository;
-import com.minhthuan.blogplatform.domain.user.service.impl.UserService;
+import com.minhthuan.blogplatform.domain.user.service.impl.UserServiceImp;
 import com.minhthuan.blogplatform.domain.user_role.entity.UserRole;
-import com.minhthuan.blogplatform.domain.user_role.service.UserRoleService;
+import com.minhthuan.blogplatform.domain.user_role.service.imp.UserRoleServiceImp;
 import com.minhthuan.blogplatform.exception.CustomerException;
 import com.minhthuan.blogplatform.exception.ErrorCode;
 import com.minhthuan.blogplatform.response.ApiResponse;
@@ -23,7 +23,6 @@ import com.minhthuan.blogplatform.security.utils.JwtUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -32,40 +31,55 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImp implements AuthService {
-    private final UserRepository userRepository;
-    private final RoleRepository roleRepository;
+    private final RoleServiceImp roleServiceImp;
     private final JwtUtils jwtUtils;
-    private final UserService userService;
+    private final UserServiceImp userServiceImp;
     private final AuthMapper authMapper;
     private final AuthenticationManager authenticationManager;
-    private final UserRoleService userRoleService;
+    private final UserRoleServiceImp userRoleServiceImp;
     private final TokenService tokenService;
     private final UserMapper userMapper;
 
     @Override
     public ApiResponse<RegisterResponse> register(RegisterRequest registerRequest) {
         User user = authMapper.toUser(registerRequest);
-        userService.save(user);
+        userServiceImp.save(user);
         UserRole userRole = UserRole.builder()
                 .createdDate(LocalDateTime.now())
                 .user(user)
-                .roles(roleRepository.findByName("USER").orElseThrow())
+                .roles(roleServiceImp.getRoleByName("USER").orElseThrow())
                 .build();
-        userRoleService.saveUserRole(userRole);
+        userRoleServiceImp.saveUserRole(userRole);
+
         RegisterResponse registerResponse = authMapper.toRegisterResponse(user);
         return new ApiResponse<>("User registered successfully", registerResponse);
     }
 
     @Override
     public ApiResponse<LoginResponse> login(LoginRequest loginRequest) {
-        Authentication authentication = authenticationManager.authenticate(
+        authenticate(loginRequest);
+
+        User user = userServiceImp.findByEmail(loginRequest.getEmail())
+                .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
+
+        LoginResponse loginResponse = generateLoginResponse(user);
+
+        saveUserToken(user, loginResponse.getRefreshToken());
+
+        return new  ApiResponse<>("Login successful", loginResponse);
+    }
+
+
+    private void authenticate(LoginRequest loginRequest) {
+        authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         loginRequest.getEmail(),
                         loginRequest.getPassword()
                 )
         );
+    }
 
-        User user = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
+    private LoginResponse generateLoginResponse(User user) {
         String accessToken = jwtUtils.generateAccessToken(user.getFullName(), user.getEmail(), user.getUser_roles());
         String refreshToken = jwtUtils.generateRefreshToken(user.getFullName(), user.getEmail(), user.getUser_roles());
 
@@ -75,14 +89,16 @@ public class AuthServiceImp implements AuthService {
                 .toList();
         userResponse.setRoles(roles);
 
-        LoginResponse loginResponse = LoginResponse.builder()
+        return LoginResponse.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .expiresIn(jwtUtils.getAccessTokenExpiration())
                 .tokenType("Bearer")
                 .userResponse(userResponse)
                 .build();
+    }
 
+    private void saveUserToken(User user, String refreshToken) {
         Token token = Token.builder()
                 .user(user)
                 .token(refreshToken)
@@ -90,6 +106,5 @@ public class AuthServiceImp implements AuthService {
                 .expired(false)
                 .build();
         tokenService.save(token);
-        return new  ApiResponse<>("Login successful", loginResponse);
     }
 }
