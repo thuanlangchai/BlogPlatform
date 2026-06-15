@@ -10,16 +10,16 @@ spring:
     show-sql: true
     properties:
       format_sql: true
-  mvc:
-    servlet:
-      path: /api/v1
+
   data:
     web:
       pageable:
         serialization-mode: via_dto
 
 server:
-    port: 6969
+  port: 6969
+  servlet:
+    context-path: /api/v1
 
 springdoc:
   swagger-ui:
@@ -27,4 +27,8 @@ springdoc:
   api-docs:
     path: /api-docs
 
+jwt:
+  secret: "ef0ca7a2f5cdf145dbd5bb4ad53c422f1e524f7510e905d31482cb2e32f0b822"
+  access-token-expiration: 900000 # 15 minutes in milliseconds
+  refresh-token-expiration: 604800000 # 7 days in milliseconds
 

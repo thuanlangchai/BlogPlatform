@@ -7,7 +7,9 @@ import org.springframework.http.HttpStatus;
 @AllArgsConstructor
 @Getter
 public enum ErrorCode {
-    USER_NOT_FOUND(1001, "User not found", HttpStatus.NOT_FOUND);
+    AUTHENTICATION_FAILED(401, "Authentication failed", HttpStatus.UNAUTHORIZED),
+    FORBIDDEN(403, "Forbidden", HttpStatus.FORBIDDEN),
+    USER_NOT_FOUND(404, "User not found", HttpStatus.NOT_FOUND);
 
     private int code;
     private String message;
