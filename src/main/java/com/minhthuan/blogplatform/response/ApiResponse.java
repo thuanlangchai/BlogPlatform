@@ -7,18 +7,23 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({"code", "message", "data"})
+@JsonPropertyOrder({"timestamp","code", "message", "data"})
 public class ApiResponse<T> {
+    @Builder.Default
+    private LocalDateTime timestamp = LocalDateTime.now();
     private int code;
     private String message;
     private T data;
 
     public ApiResponse(String message, T data) {
+        this.timestamp = LocalDateTime.now();
         this.code = 200;
         this.message = message;
         this.data = data;
