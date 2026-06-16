@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 @AllArgsConstructor
 @Getter
 public enum ErrorCode {
+    TOKEN_NOT_FOUND(404, "Token not found", HttpStatus.NOT_FOUND),
     USERNAME_ALREADY_EXISTS(400, "User already exists", HttpStatus.BAD_REQUEST),
     EMAIL_ALREADY_EXISTS(400, "Email already exists", HttpStatus.BAD_REQUEST),
     AUTHENTICATION_FAILED(401, "Authentication failed", HttpStatus.UNAUTHORIZED),

@@ -33,7 +33,7 @@ public class AuthenticationConfig {
     public UserDetailsService userDetailsService() {
         return email -> userRepository.findByEmail(email)
                 .map(user -> {
-                            List<Role> roles = user.getUser_roles()
+                            List<Role> roles = user.getUserRoles()
                                     .stream().map(UserRole::getRoles)
                                     .toList();
                             return User.builder()

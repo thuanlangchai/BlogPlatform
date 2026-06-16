@@ -43,7 +43,7 @@ public class User {
     private LocalDateTime deletedAt;
 
     @OneToMany(mappedBy = "user")
-    private Set<UserRole> user_roles;
+    private Set<UserRole> userRoles;
 
     @OneToMany(mappedBy = "user")
     private List<Token> tokens;
