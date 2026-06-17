@@ -8,17 +8,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.web.authentication.logout.LogoutHandler;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
-import java.security.Security;
 import java.util.List;
 
 @Component
@@ -36,8 +32,8 @@ public class JwtFilter extends OncePerRequestFilter {
                 throw new JwtException("Invalid token");
             }
             if (jwtUtils.isAccessTokenValid(token)) {
-                String email = jwtUtils.getEmailFromToken(token);
-                List<?> roles = jwtUtils.getRolesFromToken(token);
+                String email = jwtUtils.extractEmail(token);
+                List<?> roles = jwtUtils.extractRoles(token);
                 List<SimpleGrantedAuthority> authorities = roles.stream()
                         .map(role -> new SimpleGrantedAuthority(role.toString()))
                         .toList();

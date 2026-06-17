@@ -79,8 +79,8 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private LoginResponse generateLoginResponse(User user) {
-        String accessToken = jwtUtils.generateAccessToken(user.getFullName(), user.getEmail(), user.getUserRoles());
-        String refreshToken = jwtUtils.generateRefreshToken(user.getFullName(), user.getEmail(), user.getUserRoles());
+        String accessToken = jwtUtils.generateAccessToken(user.getUsername(), user.getEmail(), user.getUserRoles(), user.getId());
+        String refreshToken = jwtUtils.generateRefreshToken(user.getUsername(), user.getEmail(), user.getUserRoles(), user.getId());
 
         UserResponse userResponse = userMapper.toUserResponse(user);
 

@@ -1,14 +1,13 @@
 package com.minhthuan.blogplatform.security.utils;
 
-import com.minhthuan.blogplatform.domain.role.entity.Role;
 import com.minhthuan.blogplatform.domain.user_role.entity.UserRole;
+import com.minhthuan.blogplatform.exception.CustomerException;
+import com.minhthuan.blogplatform.exception.ErrorCode;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -39,9 +38,10 @@ public class JwtUtils {
         return null;
     }
 
-    public String generateAccessToken(String fullName, String email, Set<UserRole> userRoles) {
+    public String generateAccessToken(String username, String email, Set<UserRole> userRoles, Long userId) {
         return Jwts.builder()
-                .subject(fullName)
+                .subject(username)
+                .claim("id", userId)
                 .claim("email", email)
                 .claim("roles", userRoles.stream().map(userRole -> userRole.getRoles().getName()).toList())
                 .claim("type", "access")
@@ -51,9 +51,10 @@ public class JwtUtils {
                 .compact();
     }
 
-    public String generateRefreshToken(String fullName, String email, Set<UserRole> userRoles) {
+    public String generateRefreshToken(String username, String email, Set<UserRole> userRoles, Long userId) {
         return Jwts.builder()
-                .subject(fullName)
+                .subject(username)
+                .claim("id", userId)
                 .claim("email", email)
                 .claim("roles", userRoles.stream().map(userRole -> userRole.getRoles().getName()).toList())
                 .claim("type", "refresh")
@@ -63,7 +64,7 @@ public class JwtUtils {
                 .compact();
     }
 
-    public List<?> getRolesFromToken(String token) {
+    public List<?> extractRoles(String token) {
         Claims claims = parseToken(token);
         return claims.get("roles", List.class);
     }
@@ -86,9 +87,16 @@ public class JwtUtils {
         return ACCESS_TOKEN_EXPIRATION;
     }
 
-    public String getEmailFromToken(String token) {
+    public String extractEmail(String token) {
         return parseToken(token).get("email", String.class);
     }
 
+    public Long extractUserId(HttpServletRequest request) {
+        String token = getTokenFromHeader(request);
+        if (token == null) {
+            throw new CustomerException(ErrorCode.AUTHENTICATION_FAILED);
+        }
+        return parseToken(token).get("id", Long.class);
+    }
 
 }
