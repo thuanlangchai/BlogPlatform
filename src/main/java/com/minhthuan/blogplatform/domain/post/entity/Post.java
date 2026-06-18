@@ -29,6 +29,7 @@ public class Post {
     @Column(columnDefinition = "varchar(500)")
     private String excerpt;
     @Builder.Default
+    @Enumerated(EnumType.STRING)
     private Status status = Status.DRAFT;
     @Builder.Default
     private int viewCount = 0;
