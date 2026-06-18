@@ -19,6 +19,4 @@ public class Role {
     private Long id;
     private String name;
     private String description;
-    @OneToMany(mappedBy = "roles")
-    private Set<UserRole> user_roles;
 }

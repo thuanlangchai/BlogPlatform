@@ -1,5 +1,6 @@
 package com.minhthuan.blogplatform.domain.post.entity;
 
+import com.minhthuan.blogplatform.domain.category.entity.Category;
 import com.minhthuan.blogplatform.domain.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -42,4 +43,7 @@ public class Post {
     @JoinColumn(name="author_id", nullable=false)
     private User user;
 
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
 }

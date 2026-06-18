@@ -18,7 +18,7 @@ import java.util.Set;
 @Getter
 @Setter
 @Builder
-@Table(name = "user")
+@Table(name = "users")
 @SoftDelete(columnName = "is_deleted")
 public class User {
     @Id
@@ -49,6 +49,4 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<Token> tokens;
 
-    @OneToMany(mappedBy = "user")
-    private Set<Post> posts;
 }

@@ -23,7 +23,4 @@ public class Category {
     private String slug;
     private String description;
     private LocalDateTime deletedAt;
-    @ManyToOne
-    @JoinColumn(name = "category_id")
-    private Category category;
 }
