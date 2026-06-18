@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @Setter
 @Builder
 @Table(name = "posts")
-@SoftDelete(columnName = "is_deleted")
+@SoftDelete(columnName = "deleted_at")
 public class Post {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,7 +37,6 @@ public class Post {
     private LocalDateTime publishedAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private LocalDateTime deletedAt;
 
     @ManyToOne
     @JoinColumn(name="author_id", nullable=false)

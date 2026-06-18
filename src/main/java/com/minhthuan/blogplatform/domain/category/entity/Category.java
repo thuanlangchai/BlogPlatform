@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.SoftDelete;
 
-import java.time.LocalDateTime;
-
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -13,7 +11,7 @@ import java.time.LocalDateTime;
 @Setter
 @Builder
 @Table(name = "categories")
-@SoftDelete(columnName = "is_deleted")
+@SoftDelete(columnName = "deleted_at")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,5 +20,4 @@ public class Category {
     @Column(unique = true)
     private String slug;
     private String description;
-    private LocalDateTime deletedAt;
 }

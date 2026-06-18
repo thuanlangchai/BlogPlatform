@@ -19,7 +19,7 @@ import java.util.Set;
 @Setter
 @Builder
 @Table(name = "users")
-@SoftDelete(columnName = "is_deleted")
+@SoftDelete(columnName = "deleted_at")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,7 +41,6 @@ public class User {
     private LocalDateTime createdAt;
     @Column(nullable = false)
     private LocalDateTime updatedAt;
-    private LocalDateTime deletedAt;
 
     @OneToMany(mappedBy = "user")
     private Set<UserRole> userRoles;
