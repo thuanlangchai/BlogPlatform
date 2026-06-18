@@ -1,5 +1,6 @@
 package com.minhthuan.blogplatform.domain.user.entity;
 
+import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.token.entity.Token;
 import com.minhthuan.blogplatform.domain.user_role.entity.UserRole;
 import io.swagger.v3.oas.annotations.info.Contact;
@@ -18,6 +19,7 @@ import java.util.Set;
 @Setter
 @Builder
 @Table(name = "user")
+@SoftDelete(columnName = "is_deleted")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,7 +41,6 @@ public class User {
     private LocalDateTime createdAt;
     @Column(nullable = false)
     private LocalDateTime updatedAt;
-    @SoftDelete
     private LocalDateTime deletedAt;
 
     @OneToMany(mappedBy = "user")
@@ -48,4 +49,6 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<Token> tokens;
 
+    @OneToMany(mappedBy = "user")
+    private Set<Post> posts;
 }
