@@ -26,6 +26,5 @@ public class Bookmark {
     @ManyToOne
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
-    c
     private LocalDateTime createdAt;
 }

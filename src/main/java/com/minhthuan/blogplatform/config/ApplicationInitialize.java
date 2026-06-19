@@ -14,6 +14,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -49,17 +50,17 @@ public class ApplicationInitialize implements ApplicationRunner {
     private void initializeUserRoles() {
         userRoleRepository.saveAll(List.of(
                 UserRole.builder()
-                        .createdDate(LocalDateTime.now())
+                        .createdDate(Instant.now())
                         .user(userRepository.findByUsername("admin").orElseThrow())
                         .roles(roleRepository.findByName("ADMIN").orElseThrow())
                         .build(),
                 UserRole.builder()
-                        .createdDate(LocalDateTime.now())
+                        .createdDate(Instant.now())
                         .user(userRepository.findByUsername("author").orElseThrow())
                         .roles(roleRepository.findByName("AUTHOR").orElseThrow())
                         .build(),
                 UserRole.builder()
-                        .createdDate(LocalDateTime.now())
+                        .createdDate(Instant.now())
                         .user(userRepository.findByUsername("user").orElseThrow())
                         .roles(roleRepository.findByName("USER").orElseThrow())
                         .build()
@@ -91,8 +92,8 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .password(password)
                         .fullName("Admin")
                         .bio("Admin")
-                        .createdAt(LocalDateTime.now())
-                        .updatedAt(LocalDateTime.now())
+                        .createdAt(Instant.now())
+                        .updatedAt(Instant.now())
                         .build(),
                 User.builder()
                         .username("author")
@@ -100,8 +101,8 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .password(password)
                         .fullName("Author")
                         .bio("Author")
-                        .createdAt(LocalDateTime.now())
-                        .updatedAt(LocalDateTime.now())
+                        .createdAt(Instant.now())
+                        .updatedAt(Instant.now())
                         .build(),
                 User.builder()
                         .username("user")
@@ -109,8 +110,8 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .password(password)
                         .fullName("user")
                         .bio("User")
-                        .createdAt(LocalDateTime.now())
-                        .updatedAt(LocalDateTime.now())
+                        .createdAt(Instant.now())
+                        .updatedAt(Instant.now())
                         .build()
         ));
     }

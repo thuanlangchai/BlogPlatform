@@ -6,7 +6,7 @@ import com.minhthuan.blogplatform.domain.user_role.key.UserRoleId;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
 @AllArgsConstructor
@@ -29,5 +29,5 @@ public class UserRole {
     @JoinColumn(name = "role_id")
     private Role roles;
 
-    private LocalDateTime createdDate;
+    private Instant createdDate;
 }
