@@ -5,6 +5,7 @@ import com.minhthuan.blogplatform.domain.user.entity.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+
 @Mapper(componentModel = "spring")
 public interface UserMapper {
     @Mapping(target = "roles", expression = "java(user.getUserRoles().stream()" +

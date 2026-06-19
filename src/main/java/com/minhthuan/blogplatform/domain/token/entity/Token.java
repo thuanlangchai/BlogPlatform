@@ -14,6 +14,7 @@ public class Token {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(columnDefinition = "text not null")
     private String token;
     private boolean revoked;
     private boolean expired;

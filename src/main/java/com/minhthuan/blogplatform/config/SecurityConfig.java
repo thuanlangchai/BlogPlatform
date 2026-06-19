@@ -37,7 +37,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/auth/**").permitAll()
-                        .requestMatchers("/api-docs/**", "/swagger-ui/**").permitAll()
+                        .requestMatchers("/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(Customizer.withDefaults())
@@ -52,7 +52,7 @@ public class SecurityConfig {
                                     SecurityContextHolder.clearContext();
                                     response.setContentType("application/json");
                                     response.setStatus(HttpServletResponse.SC_OK);
-                                   ApiResponse<?> apiResponse = new ApiResponse<>("Logout successful", null);
+                                    ApiResponse<?> apiResponse = new ApiResponse<>("Logout successful", null);
                                     ObjectMapper mapper = new ObjectMapper();
                                     response.getWriter().write(mapper.writeValueAsString(apiResponse));
                                 }
