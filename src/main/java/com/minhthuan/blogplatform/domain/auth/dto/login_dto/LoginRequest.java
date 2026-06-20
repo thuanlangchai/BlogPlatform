@@ -1,4 +1,4 @@
-package com.minhthuan.blogplatform.domain.auth.dto;
+package com.minhthuan.blogplatform.domain.auth.dto.login_dto;
 
 import lombok.Getter;
 

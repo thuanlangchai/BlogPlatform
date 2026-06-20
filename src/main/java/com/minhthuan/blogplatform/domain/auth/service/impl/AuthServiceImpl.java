@@ -1,9 +1,11 @@
 package com.minhthuan.blogplatform.domain.auth.service.impl;
 
-import com.minhthuan.blogplatform.domain.auth.dto.LoginRequest;
-import com.minhthuan.blogplatform.domain.auth.dto.LoginResponse;
-import com.minhthuan.blogplatform.domain.auth.dto.RegisterRequest;
-import com.minhthuan.blogplatform.domain.auth.dto.RegisterResponse;
+import com.minhthuan.blogplatform.domain.auth.dto.login_dto.LoginRequest;
+import com.minhthuan.blogplatform.domain.auth.dto.login_dto.LoginResponse;
+import com.minhthuan.blogplatform.domain.auth.dto.refresh_dto.RefreshRequest;
+import com.minhthuan.blogplatform.domain.auth.dto.refresh_dto.RefreshResponse;
+import com.minhthuan.blogplatform.domain.auth.dto.register_dto.RegisterRequest;
+import com.minhthuan.blogplatform.domain.auth.dto.register_dto.RegisterResponse;
 import com.minhthuan.blogplatform.domain.auth.mapper.AuthMapper;
 import com.minhthuan.blogplatform.domain.auth.service.AuthService;
 import com.minhthuan.blogplatform.domain.role.service.RoleService;
@@ -18,17 +20,21 @@ import com.minhthuan.blogplatform.exception.CustomerException;
 import com.minhthuan.blogplatform.exception.ErrorCode;
 import com.minhthuan.blogplatform.response.ApiResponse;
 import com.minhthuan.blogplatform.security.utils.JwtUtils;
+import io.jsonwebtoken.Claims;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.Instant;
 
+import java.time.Instant;
+import java.util.List;
 
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthServiceImpl implements AuthService {
     private final RoleService roleService;
     private final JwtUtils jwtUtils;
@@ -66,7 +72,34 @@ public class AuthServiceImpl implements AuthService {
 
         tokenService.save(user, loginResponse.getRefreshToken());
 
-        return new  ApiResponse<>("Login successful", loginResponse);
+        return new ApiResponse<>("Login successful", loginResponse);
+    }
+
+    @Override
+    public ApiResponse<RefreshResponse> refresh(RefreshRequest refreshRequest) {
+        String refreshToken = refreshRequest.getRefreshToken();
+        if (!jwtUtils.isRefreshTokenValid(refreshToken)) {
+            throw new CustomerException(ErrorCode.AUTHENTICATION_FAILED);
+        }
+        Claims claims = jwtUtils.parseToken(refreshToken);
+        Long id = claims.get("id", Long.class);
+        log.info(id + "");
+        String email = claims.get("email", String.class);
+        log.info(email);
+        String username = claims.getSubject();
+        log.info(username);
+        Long expiration = jwtUtils.getAccessTokenExpiration();
+
+        List<String> roles = claims.get("roles", List.class);
+
+
+
+        String accessToken = jwtUtils.generateAccessToken(username, email, roles, id);
+        RefreshResponse response = RefreshResponse.builder()
+                .accessToken(accessToken)
+                .expires_in(expiration)
+                .build();
+        return new ApiResponse<>("Token refreshed successfully", response);
     }
 
 
@@ -80,15 +113,14 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private LoginResponse generateLoginResponse(User user) {
-        String accessToken = jwtUtils.generateAccessToken(user.getUsername(), user.getEmail(), user.getUserRoles(), user.getId());
-        String refreshToken = jwtUtils.generateRefreshToken(user.getUsername(), user.getEmail(), user.getUserRoles(), user.getId());
+        List<String> roles = user.getUserRoles().stream()
+                .map(role -> role.getRoles().getName())
+                .toList();
+
+        String accessToken = jwtUtils.generateAccessToken(user.getUsername(), user.getEmail(), roles, user.getId());
+        String refreshToken = jwtUtils.generateRefreshToken(user.getUsername(), user.getEmail(), roles, user.getId());
 
         UserResponse userResponse = userMapper.toUserResponse(user);
-
-//        List<String> roles = user.getUserRoles().stream()
-//                .map(userRoles -> userRoles.getRoles().getName())
-//                .toList();
-//        userResponse.setRoles(roles);
 
         return LoginResponse.builder()
                 .accessToken(accessToken)

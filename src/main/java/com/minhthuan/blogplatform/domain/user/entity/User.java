@@ -18,7 +18,6 @@ import java.util.Set;
 @Setter
 @Builder
 @Table(name = "users")
-//@SoftDelete(columnName = "deleted_at")
 @SQLDelete(sql = """
             UPDATE users SET deleted_at = NOW() WHERE id = ?
         """)
@@ -68,7 +67,6 @@ public class User {
 
     @ManyToOne(fetch =  FetchType.LAZY)
     @JoinColumn(name = "avatar_id")
-    private Image image;
-
+    private Image avatar;
 
 }

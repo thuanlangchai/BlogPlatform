@@ -1,6 +1,5 @@
 package com.minhthuan.blogplatform.security.utils;
 
-import com.minhthuan.blogplatform.domain.user_role.entity.UserRole;
 import com.minhthuan.blogplatform.exception.CustomerException;
 import com.minhthuan.blogplatform.exception.ErrorCode;
 import io.jsonwebtoken.Claims;
@@ -14,7 +13,6 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.List;
-import java.util.Set;
 
 @Component
 public class JwtUtils {
@@ -38,12 +36,12 @@ public class JwtUtils {
         return null;
     }
 
-    public String generateAccessToken(String username, String email, Set<UserRole> userRoles, Long userId) {
+    public String generateAccessToken(String username, String email, List<String> roles, Long userId) {
         return Jwts.builder()
                 .subject(username)
                 .claim("id", userId)
                 .claim("email", email)
-                .claim("roles", userRoles.stream().map(userRole -> userRole.getRoles().getName()).toList())
+                .claim("roles", roles)
                 .claim("type", "access")
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + ACCESS_TOKEN_EXPIRATION))
@@ -51,12 +49,12 @@ public class JwtUtils {
                 .compact();
     }
 
-    public String generateRefreshToken(String username, String email, Set<UserRole> userRoles, Long userId) {
+    public String generateRefreshToken(String username, String email, List<String> roles, Long userId) {
         return Jwts.builder()
                 .subject(username)
                 .claim("id", userId)
                 .claim("email", email)
-                .claim("roles", userRoles.stream().map(userRole -> userRole.getRoles().getName()).toList())
+                .claim("roles", roles)
                 .claim("type", "refresh")
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + REFRESH_TOKEN_EXPIRATION))
@@ -75,7 +73,16 @@ public class JwtUtils {
         return claims.get("type", String.class).equals("access") && claims.getExpiration().after(new Date());
     }
 
+
+    public boolean isRefreshTokenValid(String token) {
+        Claims claims = parseToken(token);
+        return claims.get("type", String.class).equals("refresh") && claims.getExpiration().after(new Date());
+    }
+
     public Claims parseToken(String token) {
+        if (token == null) {
+            throw new CustomerException(ErrorCode.AUTHENTICATION_FAILED);
+        }
         return Jwts.parser()
                 .verifyWith(getKey())
                 .build()
@@ -90,6 +97,15 @@ public class JwtUtils {
     public String extractEmail(String token) {
         return parseToken(token).get("email", String.class);
     }
+
+    public Long extractUserId(String token) {
+        return parseToken(token).get("id", Long.class);
+    }
+
+    public  String extractUsername(String token) {
+        return parseToken(token).getSubject();
+    }
+
 
     public Long extractUserId(HttpServletRequest request) {
         String token = getTokenFromHeader(request);

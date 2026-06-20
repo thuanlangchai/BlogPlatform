@@ -1,7 +1,6 @@
-package com.minhthuan.blogplatform.domain.auth.dto;
+package com.minhthuan.blogplatform.domain.auth.dto.login_dto;
 
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
-import com.minhthuan.blogplatform.domain.user.entity.User;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

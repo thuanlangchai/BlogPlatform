@@ -47,7 +47,7 @@ public class SecurityConfig {
                         .authenticationEntryPoint((request, response, authException) ->
                                 writeErrorResponse(response, ErrorCode.AUTHENTICATION_FAILED)))
                 .logout(logout -> logout
-                        .logoutUrl("/logout")
+                        .logoutUrl("/auth/logout")
                         .logoutSuccessHandler((request, response, authentication) -> {
                                     SecurityContextHolder.clearContext();
                                     response.setContentType("application/json");

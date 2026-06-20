@@ -10,5 +10,7 @@ import org.mapstruct.Mapping;
 public interface UserMapper {
     @Mapping(target = "roles", expression = "java(user.getUserRoles().stream()" +
             ".map(ur -> ur.getRoles().getName()).toList())")
+    @Mapping(target = "avatarUrl", expression = "java(user.getAvatar() != null ? user.getAvatar().getUrl() : null)")
+    @Mapping(target = "status", expression = "java(user.getStatus().name())")
     UserResponse toUserResponse(User user);
 }
