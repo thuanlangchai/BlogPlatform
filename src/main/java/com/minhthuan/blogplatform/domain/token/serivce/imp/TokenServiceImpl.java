@@ -46,4 +46,14 @@ public class TokenServiceImpl implements TokenService {
     public Optional<Token> findByToken(String token) {
         return tokenRepository.findByToken(token);
     }
+
+    @Override
+    public boolean isValid(Token token) {
+        Optional<Token> isExistToken = tokenRepository.findByToken(token.getToken());
+        if (isExistToken.isPresent()) {
+            Token existToken = isExistToken.get();
+            return !existToken.isRevoked() && !existToken.isExpired();
+        }
+        return false;
+    }
 }

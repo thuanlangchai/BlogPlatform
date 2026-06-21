@@ -11,4 +11,5 @@ public interface TokenService {
     void update(Token token);
     Token findByUser(User user);
     Optional<Token> findByToken(String token);
+    boolean isValid(Token token);
 }

@@ -9,6 +9,7 @@ import com.minhthuan.blogplatform.domain.auth.dto.register_dto.RegisterResponse;
 import com.minhthuan.blogplatform.domain.auth.mapper.AuthMapper;
 import com.minhthuan.blogplatform.domain.auth.service.AuthService;
 import com.minhthuan.blogplatform.domain.role.service.RoleService;
+import com.minhthuan.blogplatform.domain.token.entity.Token;
 import com.minhthuan.blogplatform.domain.token.serivce.TokenService;
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
 import com.minhthuan.blogplatform.domain.user.entity.User;
@@ -45,6 +46,7 @@ public class AuthServiceImpl implements AuthService {
     private final TokenService tokenService;
     private final UserMapper userMapper;
 
+
     @Override
     @Transactional
     public ApiResponse<RegisterResponse> register(RegisterRequest registerRequest) {
@@ -78,7 +80,10 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public ApiResponse<RefreshResponse> refresh(RefreshRequest refreshRequest) {
         String refreshToken = refreshRequest.getRefreshToken();
-        if (!jwtUtils.isRefreshTokenValid(refreshToken)) {
+        Token token  = Token.builder()
+                .token(refreshToken)
+                .build();
+        if (!jwtUtils.isRefreshTokenValid(refreshToken) || !tokenService.isValid(token)) {
             throw new CustomerException(ErrorCode.AUTHENTICATION_FAILED);
         }
         Claims claims = jwtUtils.parseToken(refreshToken);
