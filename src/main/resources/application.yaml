@@ -10,7 +10,6 @@ spring:
     show-sql: false
     properties:
       format_sql: true
-
   data:
     web:
       pageable:

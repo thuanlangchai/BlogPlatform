@@ -64,6 +64,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public ApiResponse<LoginResponse> login(LoginRequest loginRequest) {
         authenticate(loginRequest);
 
@@ -77,6 +78,7 @@ public class AuthServiceImpl implements AuthService {
         return new ApiResponse<>("Login successful", loginResponse);
     }
 
+    @Transactional
     @Override
     public ApiResponse<RefreshResponse> refresh(RefreshRequest refreshRequest) {
         String refreshToken = refreshRequest.getRefreshToken();
@@ -88,11 +90,8 @@ public class AuthServiceImpl implements AuthService {
         }
         Claims claims = jwtUtils.parseToken(refreshToken);
         Long id = claims.get("id", Long.class);
-        log.info(id + "");
         String email = claims.get("email", String.class);
-        log.info(email);
         String username = claims.getSubject();
-        log.info(username);
         Long expiration = jwtUtils.getAccessTokenExpiration();
 
         List<String> roles = claims.get("roles", List.class);

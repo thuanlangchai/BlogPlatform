@@ -1,5 +1,6 @@
 package com.minhthuan.blogplatform.domain.user.mapper;
 
+import com.minhthuan.blogplatform.domain.user.dto.PublicUserResponse;
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
 import com.minhthuan.blogplatform.domain.user.dto.UserUpdateRequest;
 import com.minhthuan.blogplatform.domain.user.entity.User;
@@ -16,4 +17,5 @@ public interface UserMapper {
     @Mapping(target = "status", expression = "java(user.getStatus().name())")
     UserResponse toUserResponse(User user);
     void updateUserFromDto(UserUpdateRequest userUpdateRequest, @MappingTarget User user);
+    PublicUserResponse toPublicUserResponse(User user);
 }

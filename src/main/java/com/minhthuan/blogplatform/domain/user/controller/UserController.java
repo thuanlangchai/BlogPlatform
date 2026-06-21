@@ -1,5 +1,6 @@
 package com.minhthuan.blogplatform.domain.user.controller;
 
+import com.minhthuan.blogplatform.domain.user.dto.ChangePasswordRequest;
 import com.minhthuan.blogplatform.domain.user.dto.UserUpdateRequest;
 import com.minhthuan.blogplatform.domain.user.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,8 +19,20 @@ public class UserController {
         return ResponseEntity.ok(userService.getMe(request));
     }
 
+    @GetMapping("/{userId}")
+    public ResponseEntity<?> getUserById(@PathVariable Long userId) {
+        return ResponseEntity.ok(userService.getUserById(userId));
+    }
+
     @PutMapping("/me")
     public ResponseEntity<?> updateMe(HttpServletRequest request, @RequestBody UserUpdateRequest userUpdateRequest) {
         return ResponseEntity.ok(userService.updateMe(request, userUpdateRequest));
     }
+
+    @PutMapping("/me/password")
+    public ResponseEntity<?> changePassword(HttpServletRequest request, @RequestBody ChangePasswordRequest changePasswordRequest) {
+        return ResponseEntity.ok(userService.changePassword(request, changePasswordRequest));
+    }
+
+
 }
