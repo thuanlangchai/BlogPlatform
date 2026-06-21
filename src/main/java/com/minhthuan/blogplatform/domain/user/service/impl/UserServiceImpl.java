@@ -1,6 +1,7 @@
 package com.minhthuan.blogplatform.domain.user.service.impl;
 
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
+import com.minhthuan.blogplatform.domain.user.dto.UserUpdateRequest;
 import com.minhthuan.blogplatform.domain.user.entity.Status;
 import com.minhthuan.blogplatform.domain.user.entity.User;
 import com.minhthuan.blogplatform.domain.user.mapper.UserMapper;
@@ -28,7 +29,7 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
 
     @Override
-    public ApiResponse<User> save(User user) {
+    public void save(User user) {
         if (userRepository.existsByUsername(user.getUsername())) {
             throw new CustomerException(ErrorCode.USERNAME_ALREADY_EXISTS);
         }
@@ -39,9 +40,7 @@ public class UserServiceImpl implements UserService {
         user.setStatus(Status.ACTIVE);
         user.setCreatedAt(Instant.now());
         user.setUpdatedAt(Instant.now());
-        User savedUser = userRepository.save(user);
-
-        return new ApiResponse<>("User created successfully", savedUser);
+        userRepository.save(user);
     }
 
     @Override
@@ -51,10 +50,24 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public ApiResponse<UserResponse> getMe(HttpServletRequest request) {
-        Long userId = jwtUtils.extractUserId(request);
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
+        User user = getCurrentUser(request);
         UserResponse userResponse = userMapper.toUserResponse(user);
         return new ApiResponse<>("User retrieved successfully", userResponse);
+    }
+
+    @Override
+    public ApiResponse<UserResponse> updateMe(HttpServletRequest request, UserUpdateRequest userUpdateRequest) {
+        User user = getCurrentUser(request);
+        userMapper.updateUserFromDto(userUpdateRequest, user);
+        user.setUpdatedAt(Instant.now());
+        userRepository.save(user);
+        UserResponse userResponse = userMapper.toUserResponse(user);
+        return new ApiResponse<>("User updated successfully", userResponse);
+    }
+
+    private User getCurrentUser(HttpServletRequest request) {
+        Long userId = jwtUtils.extractUserId(request);
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
     }
 }
