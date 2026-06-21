@@ -14,4 +14,11 @@ public interface PostRepository extends JpaRepository<Post, Long> {
         WHERE p.user.id = :userId
     """)
     int countPostByUserId(Long userId);
+
+    @Query("""
+        SELECT COUNT(p) 
+        FROM Post p 
+        WHERE p.category.id = :categoryId
+    """)
+    int countPostByCategoryId(Long categoryId);
 }

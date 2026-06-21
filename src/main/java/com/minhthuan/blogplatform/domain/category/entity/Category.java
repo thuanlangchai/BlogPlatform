@@ -23,10 +23,14 @@ public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
+
     @Column(unique = true)
     private String slug;
+
     private String description;
+
     @Column(name = "deleted_at")
     private Instant deletedAt;
 }

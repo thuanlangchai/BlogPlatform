@@ -14,4 +14,9 @@ public class PostServiceImpl implements PostService {
     public int findPostsByUserId(Long userId) {
         return postRepository.countPostByUserId(userId);
     }
+
+    @Override
+    public int findPostsByCategoryId(Long categoryId) {
+        return postRepository.countPostByCategoryId(categoryId);
+    }
 }

@@ -24,6 +24,12 @@ public class UserController {
         return ResponseEntity.ok(userService.getUserById(userId));
     }
 
+    @GetMapping("/me/bookmarks")
+    public ResponseEntity<?> getBookmarksByMe(HttpServletRequest request, @RequestParam(defaultValue = "0") int page,
+                                              @RequestParam(defaultValue = "2") int size) {
+        return ResponseEntity.ok(userService.getBookmarksByMe(request, page, size));
+    }
+
     @PutMapping("/me")
     public ResponseEntity<?> updateMe(HttpServletRequest request, @RequestBody UserUpdateRequest userUpdateRequest) {
         return ResponseEntity.ok(userService.updateMe(request, userUpdateRequest));
