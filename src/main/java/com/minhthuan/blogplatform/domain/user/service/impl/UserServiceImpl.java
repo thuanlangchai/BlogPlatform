@@ -7,6 +7,7 @@ import com.minhthuan.blogplatform.domain.category.mapper.CategoryMapper;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
 import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
+import com.minhthuan.blogplatform.domain.post.mapper.PostMapperCustom;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
 import com.minhthuan.blogplatform.domain.post.service.PostService;
 import com.minhthuan.blogplatform.domain.user.dto.ChangePasswordRequest;
@@ -24,10 +25,7 @@ import com.minhthuan.blogplatform.response.ApiResponse;
 import com.minhthuan.blogplatform.security.utils.JwtUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,12 +42,11 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
     private final UserMapper userMapper;
-    private final PostService postService;
-
+    private final PostRepository postRepository;
+    private final PostMapperCustom postMapperCustom;
     private final PostMapper postMapper;
     private final CategoryMapper categoryMapper;
     private final BookmarkRepository bookmarkRepository;
-    private final PostRepository postRepository;
 
 
     @Override
@@ -107,7 +104,7 @@ public class UserServiceImpl implements UserService {
     public ApiResponse<PublicUserResponse> getUserById(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
-        int postCount = getPostCountByUserId(userId);
+        int postCount = postRepository.countPostByUserId(userId);
         PublicUserResponse userResponse = userMapper.toPublicUserResponse(user);
         userResponse.setPostCount(postCount);
         return new ApiResponse<>("User retrieved successfully", userResponse);
@@ -117,34 +114,11 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public Page<PostSummaryResponse> getBookmarksByMe(HttpServletRequest request, int page, int size) {
         User user = getCurrentUser(request);
+        Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
+        Pageable pageable = PageRequest.of(page, size, sort);
 
-        List<Bookmark> bookmarks = bookmarkRepository.findByUser(user);
-        List<Long> postIds = bookmarks.stream()
-                .map(bookmark -> bookmark.getPost().getId())
-                .toList();
-
-        List<Post> posts = postRepository.findAllById(postIds);
-
-        List<PostSummaryResponse> postSummaryResponses = posts.stream()
-                .map(post -> {
-                    PostSummaryResponse response = postMapper.toPostSummaryResponse(post);
-
-                    int postCountByUser = getPostCountByUserId(post.getUser().getId());
-                    PublicUserResponse userResponse = userMapper.toPublicUserResponse(post.getUser());
-                    userResponse.setPostCount(postCountByUser);
-                    response.setAuthor(userResponse);
-
-                    int postCountByCategory = getPostCountByCategoryId(post.getCategory().getId());
-                    CategoryResponse categoryResponse = categoryMapper.toCategoryResponse(post.getCategory());
-                    categoryResponse.setPostCount(postCountByCategory);
-                    response.setCategory(categoryResponse);
-
-                    return response;
-                })
-                .toList();
-        Pageable pageable = PageRequest.of(page, size);
-        Page<PostSummaryResponse> postSummaryPage = new PageImpl<>(postSummaryResponses, pageable, size);
-        return postSummaryPage;
+        return bookmarkRepository.findPostsByUser(user, pageable)
+                .map(postMapperCustom::toPostSummaryResponse);
     }
 
     private User getCurrentUser(HttpServletRequest request) {
@@ -153,11 +127,6 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
     }
 
-    private int getPostCountByUserId(Long userId) {
-        return postService.findPostsByUserId(userId);
-    }
 
-    private int getPostCountByCategoryId(Long categoryId) {
-        return postService.findPostsByCategoryId(categoryId);
-    }
+
 }

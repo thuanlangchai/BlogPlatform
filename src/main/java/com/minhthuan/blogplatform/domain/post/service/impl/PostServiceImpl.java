@@ -8,15 +8,5 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class PostServiceImpl implements PostService {
-    private final PostRepository postRepository;
-
-    @Override
-    public int findPostsByUserId(Long userId) {
-        return postRepository.countPostByUserId(userId);
-    }
-
-    @Override
-    public int findPostsByCategoryId(Long categoryId) {
-        return postRepository.countPostByCategoryId(categoryId);
-    }
+    private  final PostRepository postRepository;
 }
