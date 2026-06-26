@@ -122,7 +122,7 @@ public class UserServiceImpl implements UserService {
                 .collect(Collectors.toSet());
         Map<Long, Long> countPostByUserId = countPostByUserId(userIds);
         Map<Long, Long> countPostByCategoryId = countPostByCategoryId(categoryIds);
-        return bookmarkRepository.findPostsByUser(user, pageable)
+        return postPage
                 .map(post -> postMapperAssembler.toPostSummaryResponse(
                         post,
                         countPostByUserId.get(post.getUser().getId()),
