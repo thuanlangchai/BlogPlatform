@@ -9,23 +9,30 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Repository
 public interface PostRepository extends JpaRepository<Post, Long> {
     @Query("""
         SELECT p.user.id, COUNT(p) 
         FROM Post p 
-        WHERE p.user.id = :userId
+        WHERE p.user.id IN :userIds
         GROUP BY p.user.id
     """)
-    List<UserPostCount> getAllCountPostByUserId(Long userId);
+    List<UserPostCount> getAllCountPostByUserId(Set<Long> userIds);
 
     @Query("""
         SELECT p.category.id, COUNT(p) 
         FROM Post p 
-        WHERE p.category.id = :categoryId
+        WHERE p.category.id IN :categoryIds
         GROUP BY p.category.id
     """)
-    List<CategoryPostCount> getAllCountPostByCategoryId(Long categoryId);
+    List<CategoryPostCount> getAllCountPostByCategoryId(Set<Long> categoryIds);
 
+    @Query("""
+        SELECT COUNT(p) 
+        FROM Post p 
+        WHERE p.user.id = :userId
+    """)
+    Long countByUserId(Long userId);
 }

@@ -5,6 +5,7 @@ import com.minhthuan.blogplatform.domain.category.mapper.CategoryMapper;
 import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
 import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
+import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapperAssembler;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
@@ -31,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -99,7 +101,7 @@ public class UserServiceImpl implements UserService {
     public ApiResponse<PublicUserResponse> getUserById(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
-        Long postCount = countPostByCategoryId(user.getId()).get(userId);
+        Long postCount = postRepository.countByUserId(userId);
         PublicUserResponse userResponse = userMapper.toPublicUserResponse(user);
         userResponse.setPostCount(postCount);
         return new ApiResponse<>("User retrieved successfully", userResponse);
@@ -111,11 +113,20 @@ public class UserServiceImpl implements UserService {
         User user = getCurrentUser(request);
         Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
         Pageable pageable = PageRequest.of(page, size, sort);
+        Page<Post> postPage = bookmarkRepository.findPostsByUser(user, pageable);
+        Set<Long> userIds = postPage.stream()
+                .map(post -> post.getUser().getId())
+                .collect(Collectors.toSet());
+        Set<Long> categoryIds = postPage.stream()
+                .map(post -> post.getCategory().getId())
+                .collect(Collectors.toSet());
+        Map<Long, Long> countPostByUserId = countPostByUserId(userIds);
+        Map<Long, Long> countPostByCategoryId = countPostByCategoryId(categoryIds);
         return bookmarkRepository.findPostsByUser(user, pageable)
                 .map(post -> postMapperAssembler.toPostSummaryResponse(
                         post,
-                        countPostByUserId(user.getId()),
-                        countPostByCategoryId(user.getId())
+                        countPostByUserId.get(post.getUser().getId()),
+                        countPostByCategoryId.get(post.getCategory().getId())
                         ));
     }
 
@@ -125,8 +136,8 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
     }
 
-    private Map<Long, Long> countPostByCategoryId(Long userId) {
-        return postRepository.getAllCountPostByCategoryId(userId)
+    private Map<Long, Long> countPostByCategoryId(Set<Long> categoryIds) {
+        return postRepository.getAllCountPostByCategoryId(categoryIds)
                 .stream()
                 .collect(Collectors.toMap(
                         CategoryPostCount::categoryId,
@@ -134,8 +145,8 @@ public class UserServiceImpl implements UserService {
                 ));
     }
 
-    private Map<Long, Long> countPostByUserId(Long userId) {
-        return postRepository.getAllCountPostByUserId(userId)
+    private Map<Long, Long> countPostByUserId(Set<Long> userIds) {
+        return postRepository.getAllCountPostByUserId(userIds)
                 .stream()
                 .collect(Collectors.toMap(
                         UserPostCount::userId,
