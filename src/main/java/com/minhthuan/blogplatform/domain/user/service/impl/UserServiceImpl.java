@@ -1,15 +1,13 @@
 package com.minhthuan.blogplatform.domain.user.service.impl;
 
-import com.minhthuan.blogplatform.domain.bookmark.entity.Bookmark;
 import com.minhthuan.blogplatform.domain.bookmark.repository.BookmarkRepository;
-import com.minhthuan.blogplatform.domain.category.dto.CategoryResponse;
 import com.minhthuan.blogplatform.domain.category.mapper.CategoryMapper;
+import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
-import com.minhthuan.blogplatform.domain.post.entity.Post;
+import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
-import com.minhthuan.blogplatform.domain.post.mapper.PostMapperCustom;
+import com.minhthuan.blogplatform.domain.post.mapper.PostMapperAssembler;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
-import com.minhthuan.blogplatform.domain.post.service.PostService;
 import com.minhthuan.blogplatform.domain.user.dto.ChangePasswordRequest;
 import com.minhthuan.blogplatform.domain.user.dto.PublicUserResponse;
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
@@ -31,9 +29,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,11 +41,8 @@ public class UserServiceImpl implements UserService {
     private final JwtUtils jwtUtils;
     private final UserMapper userMapper;
     private final PostRepository postRepository;
-    private final PostMapperCustom postMapperCustom;
-    private final PostMapper postMapper;
-    private final CategoryMapper categoryMapper;
+    private final PostMapperAssembler postMapperAssembler;
     private final BookmarkRepository bookmarkRepository;
-
 
     @Override
     public void save(User user) {
@@ -104,7 +99,7 @@ public class UserServiceImpl implements UserService {
     public ApiResponse<PublicUserResponse> getUserById(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
-        int postCount = postRepository.countPostByUserId(userId);
+        Long postCount = countPostByCategoryId(user.getId()).get(userId);
         PublicUserResponse userResponse = userMapper.toPublicUserResponse(user);
         userResponse.setPostCount(postCount);
         return new ApiResponse<>("User retrieved successfully", userResponse);
@@ -116,9 +111,12 @@ public class UserServiceImpl implements UserService {
         User user = getCurrentUser(request);
         Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
         Pageable pageable = PageRequest.of(page, size, sort);
-
         return bookmarkRepository.findPostsByUser(user, pageable)
-                .map(postMapperCustom::toPostSummaryResponse);
+                .map(post -> postMapperAssembler.toPostSummaryResponse(
+                        post,
+                        countPostByUserId(user.getId()),
+                        countPostByCategoryId(user.getId())
+                        ));
     }
 
     private User getCurrentUser(HttpServletRequest request) {
@@ -127,6 +125,22 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
     }
 
+    private Map<Long, Long> countPostByCategoryId(Long userId) {
+        return postRepository.getAllCountPostByCategoryId(userId)
+                .stream()
+                .collect(Collectors.toMap(
+                        CategoryPostCount::categoryId,
+                        CategoryPostCount::postCount
+                ));
+    }
 
+    private Map<Long, Long> countPostByUserId(Long userId) {
+        return postRepository.getAllCountPostByUserId(userId)
+                .stream()
+                .collect(Collectors.toMap(
+                        UserPostCount::userId,
+                        UserPostCount::postCount
+                ));
+    }
 
 }

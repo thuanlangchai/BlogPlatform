@@ -13,5 +13,5 @@ public class PublicUserResponse {
     private String fullName;
     private String bio;
     private String avatarUrl;
-    private int postCount;
+    private Long postCount;
 }

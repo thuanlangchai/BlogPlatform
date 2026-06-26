@@ -1,24 +1,31 @@
 package com.minhthuan.blogplatform.domain.post.repository;
 
+import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
+import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
 import com.minhthuan.blogplatform.domain.post.entity.Post;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Map;
+
 @Repository
 public interface PostRepository extends JpaRepository<Post, Long> {
-
     @Query("""
-        SELECT COUNT(p) 
+        SELECT p.user.id, COUNT(p) 
         FROM Post p 
         WHERE p.user.id = :userId
+        GROUP BY p.user.id
     """)
-    int countPostByUserId(Long userId);
+    List<UserPostCount> getAllCountPostByUserId(Long userId);
 
     @Query("""
-        SELECT COUNT(p) 
+        SELECT p.category.id, COUNT(p) 
         FROM Post p 
         WHERE p.category.id = :categoryId
+        GROUP BY p.category.id
     """)
-    int countPostByCategoryId(Long categoryId);
+    List<CategoryPostCount> getAllCountPostByCategoryId(Long categoryId);
+
 }

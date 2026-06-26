@@ -12,5 +12,5 @@ public class CategoryResponse {
     private String name;
     private String slug;
     private String description;
-    private int postCount;
+    private Long postCount;
 }
