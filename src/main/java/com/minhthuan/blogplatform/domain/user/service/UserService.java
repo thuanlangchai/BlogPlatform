@@ -1,5 +1,6 @@
 package com.minhthuan.blogplatform.domain.user.service;
 
+import com.minhthuan.blogplatform.domain.notification.dto.NotificationResponse;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
 import com.minhthuan.blogplatform.domain.user.dto.ChangePasswordRequest;
 import com.minhthuan.blogplatform.domain.user.dto.PublicUserResponse;
@@ -21,4 +22,6 @@ public interface UserService {
     ApiResponse<?> changePassword(HttpServletRequest request, ChangePasswordRequest changePasswordRequest);
     ApiResponse<PublicUserResponse> getUserById(Long userId);
     Page<PostSummaryResponse> getBookmarksByMe(HttpServletRequest request, int page, int size);
+    Page<NotificationResponse> getNotificationsByMe(HttpServletRequest request, int page, int size);
+    ApiResponse<NotificationResponse> updateNotificationReadStatus(Long notificationId, HttpServletRequest request);
 }

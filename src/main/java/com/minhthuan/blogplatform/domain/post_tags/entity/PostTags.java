@@ -5,7 +5,8 @@ import com.minhthuan.blogplatform.domain.post_tags.key.PostTagsId;
 import com.minhthuan.blogplatform.domain.tags.entity.Tags;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDateTime;
+import java.time.Instant;
+
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -28,5 +29,5 @@ public class PostTags {
     @JoinColumn(name = "tag_id")
     private Tags tags;
 
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 }

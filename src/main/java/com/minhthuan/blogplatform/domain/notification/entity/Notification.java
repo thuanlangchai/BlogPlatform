@@ -3,8 +3,8 @@ package com.minhthuan.blogplatform.domain.notification.entity;
 import com.minhthuan.blogplatform.domain.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.Instant;
 
-import java.time.LocalDateTime;
 
 @Entity
 @AllArgsConstructor
@@ -37,5 +37,6 @@ public class Notification {
 
     @Builder.Default
     private boolean isRead = false;
-    private LocalDateTime createdAt;
+
+    private Instant createdAt;
 }

@@ -4,8 +4,8 @@ import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.Instant;
 
-import java.time.LocalDateTime;
 
 @Entity
 @AllArgsConstructor
@@ -29,5 +29,5 @@ public class Bookmark {
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
 
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 }

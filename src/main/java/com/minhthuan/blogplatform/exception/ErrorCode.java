@@ -13,7 +13,8 @@ public enum ErrorCode {
     EMAIL_ALREADY_EXISTS(400, "Email already exists", HttpStatus.BAD_REQUEST),
     AUTHENTICATION_FAILED(401, "Authentication failed", HttpStatus.UNAUTHORIZED),
     FORBIDDEN(403, "Forbidden", HttpStatus.FORBIDDEN),
-    USER_NOT_FOUND(404, "User not found", HttpStatus.NOT_FOUND);
+    USER_NOT_FOUND(404, "User not found", HttpStatus.NOT_FOUND),
+    NOT_FOUND(404, "Data not found", HttpStatus.NOT_FOUND);
 
     private int code;
     private String message;

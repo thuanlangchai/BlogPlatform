@@ -1,5 +1,7 @@
 package com.minhthuan.blogplatform.security.filter;
 
+import com.minhthuan.blogplatform.exception.CustomerException;
+import com.minhthuan.blogplatform.exception.ErrorCode;
 import com.minhthuan.blogplatform.security.utils.JwtUtils;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -29,7 +31,7 @@ public class JwtFilter extends OncePerRequestFilter {
             try {
                 jwtUtils.parseToken(token);
             } catch (Exception e) {
-                throw new JwtException("Invalid token");
+                filterChain.doFilter(request, response);
             }
             if (jwtUtils.isAccessTokenValid(token)) {
                 String email = jwtUtils.extractEmail(token);

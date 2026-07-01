@@ -35,7 +35,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Component
@@ -224,7 +224,7 @@ public class ApplicationInitialize implements ApplicationRunner {
         User admin = userRepository.findByUsername("admin").orElseThrow();
         User author = userRepository.findByUsername("author").orElseThrow();
         User user = userRepository.findByUsername("user").orElseThrow();
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
 
         imageRepository.saveAll(List.of(
                 Image.builder()
@@ -399,7 +399,7 @@ public class ApplicationInitialize implements ApplicationRunner {
     }
 
     private void initializePostTags() {
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
         linkPostTag("getting-started-spring-boot-3", "spring-boot", now);
         linkPostTag("getting-started-spring-boot-3", "mysql", now);
         linkPostTag("rest-apis-jwt-authentication", "spring-boot", now);
@@ -488,7 +488,7 @@ public class ApplicationInitialize implements ApplicationRunner {
 
     private void initializeLikes() {
         User user = userRepository.findByUsername("user").orElseThrow();
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
 
         likeRepository.saveAll(List.of(
                 buildLike(user, findPostBySlug("getting-started-spring-boot-3"), now),
@@ -500,13 +500,13 @@ public class ApplicationInitialize implements ApplicationRunner {
 
     private void initializeBookmarks() {
         User user = userRepository.findByUsername("user").orElseThrow();
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
 
         bookmarkRepository.saveAll(List.of(
                 buildBookmark(user, findPostBySlug("getting-started-spring-boot-3"), now),
-                buildBookmark(user, findPostBySlug("rest-apis-jwt-authentication"), now.minusDays(1)),
-                buildBookmark(user, findPostBySlug("react-19-features"), now.minusDays(2)),
-                buildBookmark(user, findPostBySlug("docker-compose-local-development"), now.minusDays(3))
+                buildBookmark(user, findPostBySlug("rest-apis-jwt-authentication"), Instant.now()),
+                buildBookmark(user, findPostBySlug("react-19-features"), now.minusSeconds(2)),
+                buildBookmark(user, findPostBySlug("docker-compose-local-development"), now.minusSeconds(3))
         ));
     }
 
@@ -514,7 +514,7 @@ public class ApplicationInitialize implements ApplicationRunner {
         User admin = userRepository.findByUsername("admin").orElseThrow();
         User author = userRepository.findByUsername("author").orElseThrow();
         User user = userRepository.findByUsername("user").orElseThrow();
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
 
         notificationRepository.saveAll(List.of(
                 Notification.builder()
@@ -524,7 +524,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .message("user commented on your post Getting Started with Spring Boot 3")
                         .redirectUrl("/posts/getting-started-spring-boot-3")
                         .isRead(false)
-                        .createdAt(now.minusHours(2))
+                        .createdAt(Instant.now())
                         .build(),
                 Notification.builder()
                         .recipient(author)
@@ -533,7 +533,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .message("user liked your post React 19 Features Every Developer Should Know")
                         .redirectUrl("/posts/react-19-features")
                         .isRead(false)
-                        .createdAt(now.minusHours(5))
+                        .createdAt(now.minusSeconds(5))
                         .build(),
                 Notification.builder()
                         .recipient(author)
@@ -542,7 +542,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .message("user commented on your post 10 Days in Da Nang")
                         .redirectUrl("/posts/10-days-da-nang-travel-guide")
                         .isRead(true)
-                        .createdAt(now.minusDays(1))
+                        .createdAt(Instant.now())
                         .build(),
                 Notification.builder()
                         .recipient(user)
@@ -551,7 +551,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .message("Welcome to BlogPlatform! Start exploring posts and bookmark your favorites.")
                         .redirectUrl("/")
                         .isRead(true)
-                        .createdAt(now.minusDays(30))
+                        .createdAt(now.minusSeconds(5))
                         .build(),
                 Notification.builder()
                         .recipient(author)
@@ -560,7 +560,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .message("Your AUTHOR role has been confirmed by admin.")
                         .redirectUrl("/author/posts")
                         .isRead(true)
-                        .createdAt(now.minusDays(60))
+                        .createdAt(now.minusSeconds(60))
                         .build(),
                 Notification.builder()
                         .recipient(author)
@@ -569,7 +569,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         .message("user liked your post Building a Blog Platform: Architecture Overview")
                         .redirectUrl("/posts/blog-platform-architecture-overview")
                         .isRead(false)
-                        .createdAt(now.minusHours(8))
+                        .createdAt(now.minusSeconds(8))
                         .build()
         ));
     }
@@ -630,7 +630,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                 .orElseThrow();
     }
 
-    private void linkPostTag(String postSlug, String tagSlug, LocalDateTime createdAt) {
+    private void linkPostTag(String postSlug, String tagSlug, Instant createdAt) {
         Post post = findPostBySlug(postSlug);
         Tags tag = findTagBySlug(tagSlug);
         postTagsRepository.save(PostTags.builder()
@@ -641,7 +641,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                 .build());
     }
 
-    private Like buildLike(User user, Post post, LocalDateTime createdAt) {
+    private Like buildLike(User user, Post post, Instant createdAt) {
         return Like.builder()
                 .user(user)
                 .post(post)
@@ -649,7 +649,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                 .build();
     }
 
-    private Bookmark buildBookmark(User user, Post post, LocalDateTime createdAt) {
+    private Bookmark buildBookmark(User user, Post post, Instant createdAt) {
         return Bookmark.builder()
                 .user(user)
                 .post(post)

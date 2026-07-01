@@ -2,6 +2,10 @@ package com.minhthuan.blogplatform.domain.user.service.impl;
 
 import com.minhthuan.blogplatform.domain.bookmark.repository.BookmarkRepository;
 import com.minhthuan.blogplatform.domain.category.mapper.CategoryMapper;
+import com.minhthuan.blogplatform.domain.notification.dto.NotificationResponse;
+import com.minhthuan.blogplatform.domain.notification.entity.Notification;
+import com.minhthuan.blogplatform.domain.notification.mapper.NotificationMapper;
+import com.minhthuan.blogplatform.domain.notification.repository.NotificationRepository;
 import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
 import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
@@ -38,13 +42,16 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-    private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
+
+    private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PostRepository postRepository;
     private final PostMapperAssembler postMapperAssembler;
     private final BookmarkRepository bookmarkRepository;
+    private final NotificationRepository notificationRepository;
+    private final NotificationMapper notificationMapper;
 
     @Override
     public void save(User user) {
@@ -128,6 +135,30 @@ public class UserServiceImpl implements UserService {
                         countPostByUserId.get(post.getUser().getId()),
                         countPostByCategoryId.get(post.getCategory().getId())
                         ));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<NotificationResponse> getNotificationsByMe(HttpServletRequest request, int page, int size) {
+        Long userId = jwtUtils.extractUserId(request);
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Notification> notificationPage = notificationRepository.findByRecipientId(userId, pageable);
+        return notificationPage
+                .map(notificationMapper::toNotificationResponse);
+    }
+
+    @Override
+    public ApiResponse<NotificationResponse> updateNotificationReadStatus(Long notificationId, HttpServletRequest request) {
+        Long userId = jwtUtils.extractUserId(request);
+        Notification notification = notificationRepository.findById(notificationId)
+                                        .orElseThrow(() -> new CustomerException(ErrorCode.NOT_FOUND));
+        if (!userId.equals(notification.getRecipient().getId())) {
+            throw new CustomerException(ErrorCode.FORBIDDEN);
+        }
+        notification.setRead(true);
+        notificationRepository.save(notification);
+        NotificationResponse notificationResponse = notificationMapper.toNotificationResponse(notification);
+        return new ApiResponse<>("Notification read status updated successfully", notificationResponse);
     }
 
     private User getCurrentUser(HttpServletRequest request) {

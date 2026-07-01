@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.SoftDelete;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -30,5 +31,5 @@ public class Image {
     @JoinColumn(name = "uploaded_by", nullable = false)
     private User user;
     @Column(nullable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 }
