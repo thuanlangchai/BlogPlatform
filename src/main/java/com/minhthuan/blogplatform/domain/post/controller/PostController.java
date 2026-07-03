@@ -22,4 +22,9 @@ public class PostController {
                                       @RequestParam(defaultValue = "2") int size, HttpServletRequest request) {
         return ResponseEntity.ok(postService.getAllPostSummary(page, size, request));
     }
+
+    @GetMapping("/trending")
+    public ResponseEntity<?> getPostsTrending() {
+        return ResponseEntity.ok(postService.getPostsTrending());
+    }
 }
