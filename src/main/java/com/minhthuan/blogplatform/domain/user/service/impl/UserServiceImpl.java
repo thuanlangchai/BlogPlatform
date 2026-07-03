@@ -51,6 +51,7 @@ public class UserServiceImpl implements UserService {
     private final PostRepository postRepository;
     private final PostService postService;
     private final PostMapperAssembler postMapperAssembler;
+    private final PostMapper postMapper;
     private final BookmarkRepository bookmarkRepository;
     private final NotificationRepository notificationRepository;
     private final NotificationMapper notificationMapper;
@@ -126,11 +127,11 @@ public class UserServiceImpl implements UserService {
         Map<Long, Long> countPostByUserId = postService.countPostByUserId(postPage);
         Map<Long, Long> countPostByCategoryId = postService.countPostByCategoryId(postPage);
         return postPage
-                .map(post -> postMapperAssembler.toPostSummaryResponse(
+                .map(post -> postMapperAssembler.toBasePostResponse(
+                        postMapper.toPostSummaryResponse(post),
                         post,
                         countPostByUserId.get(post.getUser().getId()),
-                        countPostByCategoryId.get(post.getCategory().getId())
-                        ));
+                        countPostByCategoryId.get(post.getCategory().getId())));
     }
 
     @Override

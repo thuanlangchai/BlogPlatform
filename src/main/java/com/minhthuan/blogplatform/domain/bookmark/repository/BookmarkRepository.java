@@ -20,4 +20,5 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
                     WHERE b.user = :user
             """)
     Page<Post> findPostsByUser(User user, Pageable pageable);
+    boolean existsByUserAndPost(User user, Post post);
 }

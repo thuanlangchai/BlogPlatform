@@ -1,9 +1,11 @@
 package com.minhthuan.blogplatform.domain.post.service.impl;
 
+
 import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
 import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
 import com.minhthuan.blogplatform.domain.post.entity.Post;
+import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapperAssembler;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
 import com.minhthuan.blogplatform.domain.post.service.PostService;
@@ -16,11 +18,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
 import java.util.List;
@@ -35,7 +34,7 @@ public class PostServiceImpl implements PostService {
     private  final PostRepository postRepository;
     private final PostMapperAssembler postMapperAssembler;
     private final JwtUtils jwtUtils;
-
+    private final PostMapper postMapper;
 
     @Override
     public Page<PostSummaryResponse> getAllPostSummary(int page, int size, HttpServletRequest request) {
@@ -55,7 +54,8 @@ public class PostServiceImpl implements PostService {
         Map<Long, Long> postCountByUserId = countPostByUserId(postPage);
         Map<Long, Long> postCountByCategoryId = countPostByCategoryId(postPage);
         return postPage.map(
-                post -> postMapperAssembler.toPostSummaryResponse(
+                post -> postMapperAssembler.toBasePostResponse(
+                        postMapper.toPostSummaryResponse(post),
                         post,
                         postCountByUserId.get(post.getUser().getId()),
                         postCountByCategoryId.get(post.getCategory().getId())
@@ -72,7 +72,8 @@ public class PostServiceImpl implements PostService {
         Map<Long, Long> postCountByUserId = countPostByUserId(trendingPosts);
         Map<Long, Long> postCountByCategoryId = countPostByCategoryId(trendingPosts);
         List<PostSummaryResponse> postSummaryResponses = trendingPosts.stream()
-                .map(post -> postMapperAssembler.toPostSummaryResponse(
+                .map(post -> postMapperAssembler.toBasePostResponse(
+                        postMapper.toPostSummaryResponse(post),
                         post,
                         postCountByUserId.get(post.getUser().getId()),
                         postCountByCategoryId.get(post.getCategory().getId())
