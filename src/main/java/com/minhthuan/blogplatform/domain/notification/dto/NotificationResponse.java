@@ -16,6 +16,6 @@ public class NotificationResponse {
     private String message;
     private String actorFullName;
     private String redirectUrl;
-    private boolean isRead;
+    private boolean read;
     private Instant createdAt;
 }

@@ -13,6 +13,7 @@ import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapperAssembler;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
+import com.minhthuan.blogplatform.domain.post.service.PostService;
 import com.minhthuan.blogplatform.domain.user.dto.ChangePasswordRequest;
 import com.minhthuan.blogplatform.domain.user.dto.PublicUserResponse;
 import com.minhthuan.blogplatform.domain.user.dto.UserResponse;
@@ -48,6 +49,7 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PostRepository postRepository;
+    private final PostService postService;
     private final PostMapperAssembler postMapperAssembler;
     private final BookmarkRepository bookmarkRepository;
     private final NotificationRepository notificationRepository;
@@ -121,14 +123,8 @@ public class UserServiceImpl implements UserService {
         Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
         Pageable pageable = PageRequest.of(page, size, sort);
         Page<Post> postPage = bookmarkRepository.findPostsByUser(user, pageable);
-        Set<Long> userIds = postPage.stream()
-                .map(post -> post.getUser().getId())
-                .collect(Collectors.toSet());
-        Set<Long> categoryIds = postPage.stream()
-                .map(post -> post.getCategory().getId())
-                .collect(Collectors.toSet());
-        Map<Long, Long> countPostByUserId = countPostByUserId(userIds);
-        Map<Long, Long> countPostByCategoryId = countPostByCategoryId(categoryIds);
+        Map<Long, Long> countPostByUserId = postService.countPostByUserId(postPage);
+        Map<Long, Long> countPostByCategoryId = postService.countPostByCategoryId(postPage);
         return postPage
                 .map(post -> postMapperAssembler.toPostSummaryResponse(
                         post,
@@ -167,22 +163,6 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
     }
 
-    private Map<Long, Long> countPostByCategoryId(Set<Long> categoryIds) {
-        return postRepository.getAllCountPostByCategoryId(categoryIds)
-                .stream()
-                .collect(Collectors.toMap(
-                        CategoryPostCount::categoryId,
-                        CategoryPostCount::postCount
-                ));
-    }
 
-    private Map<Long, Long> countPostByUserId(Set<Long> userIds) {
-        return postRepository.getAllCountPostByUserId(userIds)
-                .stream()
-                .collect(Collectors.toMap(
-                        UserPostCount::userId,
-                        UserPostCount::postCount
-                ));
-    }
 
 }

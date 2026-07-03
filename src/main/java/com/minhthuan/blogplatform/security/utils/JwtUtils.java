@@ -62,11 +62,6 @@ public class JwtUtils {
                 .compact();
     }
 
-    public List<?> extractRoles(String token) {
-        Claims claims = parseToken(token);
-        return claims.get("roles", List.class);
-    }
-
 
     public boolean isAccessTokenValid(String token) {
         Claims claims = parseToken(token);
@@ -106,6 +101,10 @@ public class JwtUtils {
         return parseToken(token).getSubject();
     }
 
+    public List<?> extractRoles(String token) {
+        Claims claims = parseToken(token);
+        return claims.get("roles", List.class);
+    }
 
     public Long extractUserId(HttpServletRequest request) {
         String token = getTokenFromHeader(request);
