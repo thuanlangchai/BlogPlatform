@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.time.Instant;
 import java.util.List;
 
+import java.util.Optional;
 import java.util.Set;
 
 @Repository
@@ -38,6 +39,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             """)
     Long countByUserId(Long userId);
 
+    Long countByCategoryId(Long categoryId);
+
     @Query("""
                 SELECT p
                 FROM Post p 
@@ -54,4 +57,6 @@ public interface PostRepository extends JpaRepository<Post, Long> {
                          p.createdAt DESC
             """)
     List<Post> getPostsTrending(Instant from, Pageable pageable);
+
+    Optional<Post> findBySlug(String slug);
 }

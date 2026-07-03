@@ -1,7 +1,11 @@
 package com.minhthuan.blogplatform.domain.post.service.impl;
 
 
+import com.minhthuan.blogplatform.domain.bookmark.repository.BookmarkRepository;
+import com.minhthuan.blogplatform.domain.comment.repository.CommentRepository;
+import com.minhthuan.blogplatform.domain.like.repository.LikeRepository;
 import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
+import com.minhthuan.blogplatform.domain.post.dto.PostResponse;
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
 import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
 import com.minhthuan.blogplatform.domain.post.entity.Post;
@@ -9,6 +13,10 @@ import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapperAssembler;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
 import com.minhthuan.blogplatform.domain.post.service.PostService;
+import com.minhthuan.blogplatform.domain.user.entity.User;
+import com.minhthuan.blogplatform.domain.user.repository.UserRepository;
+import com.minhthuan.blogplatform.exception.CustomerException;
+import com.minhthuan.blogplatform.exception.ErrorCode;
 import com.minhthuan.blogplatform.response.ApiResponse;
 import com.minhthuan.blogplatform.security.utils.JwtUtils;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,6 +27,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
@@ -31,10 +41,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Slf4j
 public class PostServiceImpl implements PostService {
-    private  final PostRepository postRepository;
+    private final PostRepository postRepository;
     private final PostMapperAssembler postMapperAssembler;
     private final JwtUtils jwtUtils;
     private final PostMapper postMapper;
+    private final CommentRepository commentRepository;
+    private final LikeRepository likeRepository;
+    private final BookmarkRepository bookmarkRepository;
+    private final UserRepository userRepository;
 
     @Override
     public Page<PostSummaryResponse> getAllPostSummary(int page, int size, HttpServletRequest request) {
@@ -80,6 +94,35 @@ public class PostServiceImpl implements PostService {
                 ))
                 .toList();
         return new ApiResponse<>("Trending posts retrieved successfully", postSummaryResponses);
+    }
+
+    @Override
+    @Transactional
+    public ApiResponse<PostResponse> getPostBySlug(String slug, HttpServletRequest request) {
+        User user = userRepository.findById(jwtUtils.extractUserId(request))
+                .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
+        Post post = postRepository.findBySlug(slug)
+                .orElseThrow(() -> new CustomerException(ErrorCode.NOT_FOUND));
+        post.setViewCount(post.getViewCount() + 1);
+        postRepository.save(post);
+        PostResponse postResponse = toPostResponse(post, user);
+        return new ApiResponse<>("Post retrieved successfully", postResponse);
+    }
+
+    private PostResponse toPostResponse(Post post, User user) {
+        boolean isLikedByMe = likeRepository.existsByUserAndPost(user, post);
+        boolean isLikedByBookmark = bookmarkRepository.existsByUserAndPost(user, post);
+        int commentCount = commentRepository.countByPostId(post.getId());
+        PostResponse postResponse = postMapperAssembler.toBasePostResponse(
+                postMapper.toPostResponse(post),
+                post,
+                postRepository.countByUserId(post.getUser().getId()),
+                postRepository.countByCategoryId(post.getCategory().getId())
+        );
+        postResponse.setCommentCount(commentCount);
+        postResponse.setLikeByMe(isLikedByMe);
+        postResponse.setBookmarkedByMe(isLikedByBookmark);
+        return postResponse;
     }
 
     public Map<Long, Long> countPostByUserId(Iterable<Post> postPage) {
