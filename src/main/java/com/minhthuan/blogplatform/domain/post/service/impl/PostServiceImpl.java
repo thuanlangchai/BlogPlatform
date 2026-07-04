@@ -2,6 +2,7 @@ package com.minhthuan.blogplatform.domain.post.service.impl;
 
 
 import com.minhthuan.blogplatform.domain.bookmark.repository.BookmarkRepository;
+import com.minhthuan.blogplatform.domain.comment.dto.CommentCountResponse;
 import com.minhthuan.blogplatform.domain.comment.repository.CommentRepository;
 import com.minhthuan.blogplatform.domain.like.repository.LikeRepository;
 import com.minhthuan.blogplatform.domain.post.dto.CategoryPostCount;
@@ -28,7 +29,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
@@ -130,6 +130,7 @@ public class PostServiceImpl implements PostService {
 
         Map<Long, Long> postCountByUserId = countPostByUserId(postPage);
         Map<Long, Long> postCountByCategoryId = countPostByCategoryId(postPage);
+        Map<Long, Long> commentCountByPostId = countCommentByPostId(postPage);
         return postPage
                 .map(post -> {
                             PostResponse postResponse = postMapperAssembler.toBasePostResponse(
@@ -140,7 +141,7 @@ public class PostServiceImpl implements PostService {
                             );
                             postResponse.setLikeByMe(likedByMeMap.getOrDefault(post.getId(), false));
                             postResponse.setBookmarkedByMe(bookmarkedByMeMap.getOrDefault(post.getId(), false));
-                            int commentCount = 0;
+                            int commentCount = commentCountByPostId.getOrDefault(post.getId(), 0L).intValue();
                             postResponse.setCommentCount(commentCount);
                             return postResponse;
                         }
@@ -161,6 +162,17 @@ public class PostServiceImpl implements PostService {
         postResponse.setLikeByMe(isLikedByMe);
         postResponse.setBookmarkedByMe(isLikedByBookmark);
         return postResponse;
+    }
+
+    public Map<Long, Long> countCommentByPostId(Iterable<Post> postPage) {
+        Set<Long> postIds = new HashSet<>();
+        postPage.forEach(post -> postIds.add(post.getId()));
+        return commentRepository.countCommentsByPostIdIn(postIds)
+                .stream()
+                .collect(Collectors.toMap(
+                        CommentCountResponse::postId,
+                        CommentCountResponse::commentCount
+                ));
     }
 
     public Map<Long, Long> countPostByUserId(Iterable<Post> postPage) {
