@@ -17,4 +17,7 @@ public interface PostService {
     Page<PostSummaryResponse> getAllPostSummary(int page, int size, HttpServletRequest request);
     ApiResponse<List<PostSummaryResponse>> getPostsTrending();
     ApiResponse<PostResponse> getPostBySlug(String slug, HttpServletRequest request);
+    Page<PostResponse> getMyPosts(int page, int size, HttpServletRequest request);
+
+
 }

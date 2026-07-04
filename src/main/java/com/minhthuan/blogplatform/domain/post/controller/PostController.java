@@ -29,4 +29,10 @@ public class PostController {
     public ResponseEntity<?> getPostBySlug(@PathVariable String slug, HttpServletRequest request) {
         return ResponseEntity.ok(postService.getPostBySlug(slug, request));
     }
+
+    @GetMapping("/my")
+    public ResponseEntity<?> getMyPosts(@RequestParam(defaultValue = "0") int page,
+                                        @RequestParam(defaultValue = "2") int size, HttpServletRequest request) {
+        return ResponseEntity.ok(postService.getMyPosts(page, size, request));
+    }
 }

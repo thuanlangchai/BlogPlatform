@@ -14,10 +14,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Slf4j
 public class PostMapperAssembler {
-    private final PostMapper postMapper;
     private final UserMapper userMapper;
     private final CategoryMapper categoryMapper;
-
 
     public <T extends BasePostResponse> T toBasePostResponse(T response, Post post, Long countPostByUserId, Long countPostByCategoryId) {
 

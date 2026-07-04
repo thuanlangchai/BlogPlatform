@@ -109,6 +109,44 @@ public class PostServiceImpl implements PostService {
         return new ApiResponse<>("Post retrieved successfully", postResponse);
     }
 
+    @Override
+    public Page<PostResponse> getMyPosts(int page, int size, HttpServletRequest request) {
+        Long userId = jwtUtils.extractUserId(request);
+        Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<Post> postPage = postRepository.findAllByUserId(userId, pageable);
+        return toPostResponsePage(postPage, userId);
+    }
+
+
+    private Page<PostResponse> toPostResponsePage(Page<Post> postPage, Long userId) {
+        Map<Long, Boolean> likedByMeMap = postRepository.findPostsLikedByUserId(userId)
+                .stream()
+                .collect(Collectors.toMap(Post::getId, post -> true));
+
+        Map<Long, Boolean> bookmarkedByMeMap = postRepository.findPostsBookmarkedByUserId(userId)
+                .stream()
+                .collect(Collectors.toMap(Post::getId, post -> true));
+
+        Map<Long, Long> postCountByUserId = countPostByUserId(postPage);
+        Map<Long, Long> postCountByCategoryId = countPostByCategoryId(postPage);
+        return postPage
+                .map(post -> {
+                            PostResponse postResponse = postMapperAssembler.toBasePostResponse(
+                                    postMapper.toPostResponse(post),
+                                    post,
+                                    postCountByUserId.get(post.getUser().getId()),
+                                    postCountByCategoryId.get(post.getCategory().getId())
+                            );
+                            postResponse.setLikeByMe(likedByMeMap.getOrDefault(post.getId(), false));
+                            postResponse.setBookmarkedByMe(bookmarkedByMeMap.getOrDefault(post.getId(), false));
+                            int commentCount = 0;
+                            postResponse.setCommentCount(commentCount);
+                            return postResponse;
+                        }
+                );
+    }
+
     private PostResponse toPostResponse(Post post, User user) {
         boolean isLikedByMe = likeRepository.existsByUserAndPost(user, post);
         boolean isLikedByBookmark = bookmarkRepository.existsByUserAndPost(user, post);

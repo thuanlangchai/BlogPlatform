@@ -300,6 +300,7 @@ public class ApplicationInitialize implements ApplicationRunner {
 
     private void initializePosts() {
         User author = userRepository.findByUsername("author").orElseThrow();
+        User user = userRepository.findByUsername("user").orElseThrow();
         Category programming = findCategoryBySlug("programming");
         Category technology = findCategoryBySlug("technology");
         Category travel = findCategoryBySlug("travel");
@@ -319,7 +320,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         "getting-started-spring-boot-3",
                         sampleContent("Spring Boot 3"),
                         programming,
-                        author,
+                        user,
                         springThumb,
                         Status.PUBLISHED,
                         2840, 156, weekAgo, now),
@@ -337,7 +338,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         "react-19-features",
                         sampleContent("React 19"),
                         technology,
-                        author,
+                        user,
                         reactThumb,
                         Status.PUBLISHED,
                         3450, 210, weekAgo.plusSeconds(172800), now),
@@ -364,7 +365,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         "docker-compose-local-development",
                         sampleContent("Docker Compose"),
                         programming,
-                        author,
+                        user,
                         springThumb,
                         Status.PUBLISHED,
                         1560, 72, weekAgo.plusSeconds(432000), now),
@@ -391,7 +392,7 @@ public class ApplicationInitialize implements ApplicationRunner {
                         "blog-platform-architecture-overview",
                         sampleContent("Blog platform architecture"),
                         technology,
-                        author,
+                        user,
                         reactThumb,
                         Status.PUBLISHED,
                         890, 55, weekAgo.plusSeconds(604800), now)
@@ -488,12 +489,13 @@ public class ApplicationInitialize implements ApplicationRunner {
 
     private void initializeLikes() {
         User user = userRepository.findByUsername("user").orElseThrow();
+        User author = userRepository.findByUsername("author").orElseThrow();
         Instant now = Instant.now();
 
         likeRepository.saveAll(List.of(
-                buildLike(user, findPostBySlug("getting-started-spring-boot-3"), now),
+                buildLike(author, findPostBySlug("getting-started-spring-boot-3"), now),
                 buildLike(user, findPostBySlug("react-19-features"), now),
-                buildLike(user, findPostBySlug("10-days-da-nang-travel-guide"), now),
+                buildLike(author, findPostBySlug("10-days-da-nang-travel-guide"), now),
                 buildLike(user, findPostBySlug("blog-platform-architecture-overview"), now)
         ));
     }
