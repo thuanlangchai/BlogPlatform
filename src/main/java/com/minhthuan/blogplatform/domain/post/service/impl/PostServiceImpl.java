@@ -50,6 +50,7 @@ public class PostServiceImpl implements PostService {
     private final BookmarkRepository bookmarkRepository;
     private final UserRepository userRepository;
 
+
     @Override
     public Page<PostSummaryResponse> getAllPostSummary(int page, int size, HttpServletRequest request) {
         String token = jwtUtils.getTokenFromHeader(request);
