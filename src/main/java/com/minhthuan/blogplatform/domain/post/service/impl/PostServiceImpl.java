@@ -12,6 +12,7 @@ import com.minhthuan.blogplatform.domain.post.dto.UserPostCount;
 import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapper;
 import com.minhthuan.blogplatform.domain.post.mapper.PostMapperAssembler;
+import com.minhthuan.blogplatform.domain.post.redis.PostRedisService;
 import com.minhthuan.blogplatform.domain.post.repository.PostRepository;
 import com.minhthuan.blogplatform.domain.post.service.PostService;
 import com.minhthuan.blogplatform.domain.user.entity.User;
@@ -49,6 +50,7 @@ public class PostServiceImpl implements PostService {
     private final LikeRepository likeRepository;
     private final BookmarkRepository bookmarkRepository;
     private final UserRepository userRepository;
+    private final PostRedisService postRedisService;
 
 
     @Override
@@ -104,7 +106,11 @@ public class PostServiceImpl implements PostService {
                 .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
         Post post = postRepository.findBySlug(slug)
                 .orElseThrow(() -> new CustomerException(ErrorCode.NOT_FOUND));
-        post.setViewCount(post.getViewCount() + 1);
+
+        Integer viewCount = postRedisService.getPostBySlug(slug);
+        if (viewCount == null) {
+            postRedisService.savePostBySlug(slug);
+        }
         postRepository.save(post);
         PostResponse postResponse = toPostResponse(post, user);
         return new ApiResponse<>("Post retrieved successfully", postResponse);
