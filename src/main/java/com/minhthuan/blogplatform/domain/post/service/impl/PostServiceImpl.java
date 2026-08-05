@@ -111,7 +111,7 @@ public class PostServiceImpl implements PostService {
         if (viewCount == null) {
             postRedisService.savePostBySlug(slug);
         }
-        postRepository.save(post);
+
         PostResponse postResponse = toPostResponse(post, user);
         return new ApiResponse<>("Post retrieved successfully", postResponse);
     }

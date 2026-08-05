@@ -49,7 +49,7 @@ public class IPostRedisService implements PostRedisService {
     public Integer getPostBySlug(String slug) {
         Integer value = (Integer)  redisTemplate.opsForValue().get(slug);
         return  value != null ?
-                redisTemplate.opsForValue().increment(slug, 1).intValue()
+                redisTemplate.opsForHash().increment(slug, "count", 1).intValue()
                 : null;
     }
 
