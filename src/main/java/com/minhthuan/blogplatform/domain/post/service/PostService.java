@@ -18,6 +18,7 @@ public interface PostService {
     ApiResponse<List<PostSummaryResponse>> getPostsTrending();
     ApiResponse<PostResponse> getPostBySlug(String slug, HttpServletRequest request);
     Page<PostResponse> getMyPosts(int page, int size, HttpServletRequest request);
-
+    void updatePost();
+    void createPost();
 
 }

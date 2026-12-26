@@ -125,6 +125,25 @@ public class PostServiceImpl implements PostService {
         return toPostResponsePage(postPage, userId);
     }
 
+    @Override
+    public void updatePost() {
+        Post post = postRepository.findById(1L)
+                .orElseThrow(() -> new CustomerException(ErrorCode.NOT_FOUND));
+        post.setTitle("Updated Title");
+        postRepository.save(post);
+    }
+
+    @Override
+    public void createPost() {
+        User user = userRepository.findById(1L)
+                .orElseThrow(() -> new CustomerException(ErrorCode.USER_NOT_FOUND));
+        Post post = new Post();
+        post.setTitle("New Post");
+        post.setContent("This is a new post.");
+        post.setUser(user);
+        postRepository.save(post);
+    }
+
 
     private Page<PostResponse> toPostResponsePage(Page<Post> postPage, Long userId) {
         Map<Long, Boolean> likedByMeMap = postRepository.findPostsLikedByUserId(userId)

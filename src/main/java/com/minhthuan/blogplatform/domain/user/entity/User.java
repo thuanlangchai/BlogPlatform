@@ -22,6 +22,7 @@ import java.util.Set;
             UPDATE users SET deleted_at = NOW() WHERE id = ?
         """)
 @SQLRestriction("deleted_at IS NULL")
+
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

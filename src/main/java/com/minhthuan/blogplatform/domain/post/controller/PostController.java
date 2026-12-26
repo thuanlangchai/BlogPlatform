@@ -1,12 +1,14 @@
 package com.minhthuan.blogplatform.domain.post.controller;
 
 import com.minhthuan.blogplatform.domain.post.dto.PostSummaryResponse;
+import com.minhthuan.blogplatform.domain.post.entity.Post;
 import com.minhthuan.blogplatform.domain.post.redis.PostRedisService;
 import com.minhthuan.blogplatform.domain.post.service.PostService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,4 +49,17 @@ public class PostController {
                                         @RequestParam(defaultValue = "2") int size, HttpServletRequest request) {
         return ResponseEntity.ok(postService.getMyPosts(page, size, request));
     }
+
+    @PutMapping
+    public ResponseEntity<?> updatePost() {
+        postService.updatePost();
+        return  ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PostMapping
+    public ResponseEntity<?> savePost() {
+        postService.createPost();
+        return  ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
 }

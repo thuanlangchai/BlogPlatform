@@ -600,8 +600,8 @@ public class ApplicationInitialize implements ApplicationRunner {
                 .viewCount(viewCount)
                 .likeCount(likeCount)
                 .publishedAt(publishedAt)
-                .createdAt(timestamp)
-                .updatedAt(timestamp)
+//                .createdAt(timestamp)
+//                .updatedAt(timestamp)
                 .build();
     }
 
